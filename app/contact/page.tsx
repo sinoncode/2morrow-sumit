@@ -169,19 +169,17 @@ function CountrySelectField({
       <span className={labelCls}>{label}</span>
 
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button
-            type="button"
-            role="combobox"
-            aria-expanded={open}
-            className={`${fieldCls} flex items-center justify-between text-left`}
-          >
+        <PopoverTrigger
+          type="button"
+          role="combobox"
+          aria-expanded={open}
+          className={`${fieldCls} flex items-center justify-between text-left`}
+        >
             <span className={value ? "text-slate-800" : "text-slate-400"}>
               {value || placeholder}
             </span>
 
             <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-          </button>
         </PopoverTrigger>
 
         <PopoverContent
