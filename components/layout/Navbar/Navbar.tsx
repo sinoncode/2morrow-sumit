@@ -2,14 +2,22 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Menu, X, ChevronDown, Search, User, Heart, Bell } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
 import { useLockBody } from '@/hooks/use-scroll';
 import Image from "next/image";
+import RegistrationModal, {
+    type RegistrationData,
+} from "@/components/auth/RegistrationModal";
 
+import LoginModal, {
+  type LoginData,
+} from "@/components/auth/LoginModal";
+
+import { useAuthStore } from "@/stores/auth.store";
 import LogoIcon from '@/public/images/logo/image 140.png';
 import LogoText from '@/public/images/logo/image 141.png';
 
@@ -43,13 +51,13 @@ const navItems: NavItem[] = [
     {
         label: 'Destinations',
         href: '/destinations/new-york',
-        dropdown: [
-            { label: 'New york', href: '/destinations/new-york', description: 'Luxury apartments & penthouses' },
-            { label: 'Los angeles', href: '/destinations/los-angeles', description: 'Modern villas & beach houses' },
-            { label: 'Miami', href: '/destinations/miami', description: 'Waterfront properties' },
-            { label: 'London', href: '/destinations/london', description: 'Historic & contemporary homes' },
-            { label: 'Dubai', href: '/destinations/dubai', description: 'Ultra-luxury residences' },
-        ],
+        // dropdown: [
+        //     { label: 'New york', href: '/destinations/new-york', description: 'Luxury apartments & penthouses' },
+        //     { label: 'Los angeles', href: '/destinations/los-angeles', description: 'Modern villas & beach houses' },
+        //     { label: 'Miami', href: '/destinations/miami', description: 'Waterfront properties' },
+        //     { label: 'London', href: '/destinations/london', description: 'Historic & contemporary homes' },
+        //     { label: 'Dubai', href: '/destinations/dubai', description: 'Ultra-luxury residences' },
+        // ],
     },
     
     { label: 'Real Estate', href: '/real-estate' },
@@ -292,6 +300,7 @@ const DesktopNavItem = ({ item, isActive }: { item: NavItem; isActive: boolean }
                 )}
             </AnimatePresence>
         </motion.div>
+
     );
 };
 
@@ -372,9 +381,61 @@ const MobileNavItem = ({ item, isActive, onClose }: { item: NavItem; isActive: b
 
 export default function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
+    const [loginOpen, setLoginOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
     const pathname = usePathname();
+    const router = useRouter();
+    const register = useAuthStore((state) => state.register);
+    const login = useAuthStore((state) => state.login);
+    const verifyOtp = useAuthStore((state) => state.verifyOtp);
+
+    const closeRegistration = useCallback(() => {
+        setIsRegistrationOpen(false);
+    }, []);
+
+    const handleRegistration = useCallback(
+        (data: RegistrationData) =>
+            register({
+                name: data.name.trim(),
+                email: data.email.trim(),
+                password: data.password,
+                phone: data.phone.trim(),
+            }),
+        [register]
+    );
+
+    const closeLogin = useCallback(() => {
+        setLoginOpen(false);
+    }, []);
+
+    const handleLogin = useCallback(
+        async (data: LoginData) => {
+            await login({
+                email: data.email.trim(),
+                password: data.password,
+            });
+            setLoginOpen(false);
+            router.replace("/");
+        },
+        [login, router]
+    );
+
+    const handleRegistrationVerified = useCallback(() => {
+        setIsRegistrationOpen(false);
+        router.push("/");
+    }, [router]);
+
+    const switchToRegistration = useCallback(() => {
+        setLoginOpen(false);
+        setIsRegistrationOpen(true);
+    }, []);
+
+    const switchToLogin = useCallback(() => {
+        setIsRegistrationOpen(false);
+        setLoginOpen(true);
+    }, []);
 
     const { scrollY } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
@@ -472,34 +533,35 @@ export default function Navbar() {
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                 >
-                                    <Link
-                                        href="/login"
+                                     <button
+                                        type="button"
+                                        onClick={() => setLoginOpen(true)}
                                         className={cn(
                                             'px-8 py-2.5 text-sm font-semibold rounded-full border-2 transition-all duration-200',
-                                            'border-[#2E86C1] text-[#2E86C1] hover:bg-[#2E86C1] hover:text-white',
-                                            'shadow-sm hover:shadow-md'
+                                            'border-[#2E86C1] text-[#2E86C1] hover:bg-[#2E86C1] hover:text-white'
                                         )}
                                     >
                                         Client login
-                                    </Link>
+                                    </button>
                                 </motion.div>
 
                                 <motion.div
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                 >
-                                    <Link
-                                        href="/start"
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsRegistrationOpen(true)}
                                         className={cn(
                                             'px-8 py-3 text-sm font-semibold rounded-full transition-all duration-200',
                                             'bg-gradient-to-r from-[#2E86C1] to-[#2874A6] text-white',
-                                            'border-[#2E86C1]',
                                             'shadow-md shadow-[#2E86C1]/25 hover:shadow-lg hover:shadow-[#2E86C1]/30',
                                             'hover:from-[#2874A6] hover:to-[#21618C]'
                                         )}
                                     >
                                         Start your life project
-                                    </Link>
+                                    </button>
                                 </motion.div>
                             </div>
 
@@ -623,26 +685,48 @@ export default function Navbar() {
 
                             {/* Mobile Auth Buttons */}
                             <div className="p-4 border-t border-gray-100 space-y-3 bg-gray-50/50">
-                                <Link
-                                    href="/login"
-                                    onClick={() => setIsMobileMenuOpen(false)}
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsMobileMenuOpen(false);
+                                        setLoginOpen(true);
+                                    }}
                                     className="flex items-center justify-center gap-2 w-full py-5 text-sm font-semibold text-[#2E86C1] border-2 border-[#2E86C1] rounded-full hover:bg-[#2E86C1] hover:text-white transition-all duration-200"
                                 >
                                     <User className="w-4 h-4" />
                                     Login
-                                </Link>
-                                <Link
-                                    href="/start"
-                                    onClick={() => setIsMobileMenuOpen(false)}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsMobileMenuOpen(false);
+                                        setIsRegistrationOpen(true);
+                                    }}
                                     className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-[#2E86C1] to-[#2874A6] rounded-full shadow-lg shadow-[#2E86C1]/25 hover:shadow-xl transition-all duration-200"
                                 >
-                                    Start your journey
-                                </Link>
+                                    Start your life project
+                                </button>
                             </div>
                         </motion.div>
                     </>
                 )}
             </AnimatePresence>
+
+            <RegistrationModal
+                open={isRegistrationOpen}
+                onClose={closeRegistration}
+                onSubmit={handleRegistration}
+                onVerifyOtp={verifyOtp}
+                onVerified={handleRegistrationVerified}
+                onLoginClick={switchToLogin}
+            />
+
+            <LoginModal
+                open={loginOpen}
+                onClose={closeLogin}
+                onSubmit={handleLogin}
+                onRegisterClick={switchToRegistration}
+            />
         </>
     );
 }
