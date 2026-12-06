@@ -206,7 +206,7 @@ function PropertyCard({
           </span>
 
           <h3
-            className="mt-3 text-[20px] font-medium leading-none text-[#14284b]"
+            className="mt-3 text-[22px] font-medium leading-none text-[#14284b]"
             style={{ fontFamily: "Georgia, serif" }}
           >
             {card.title}
@@ -214,7 +214,7 @@ function PropertyCard({
 
           <div className="mt-3 h-px w-full origin-left bg-slate-200 transition-colors duration-500 group-hover:bg-sky-300" />
 
-          <p className="mt-3 text-[12.5px] leading-[1.6] text-slate-500">
+          <p className="mt-3 text-[15.5px] leading-[1.6] text-slate-500">
             {card.text}
           </p>
         </div>
@@ -301,7 +301,7 @@ export default function PropertyRolePage() {
 
             <Reveal inView={intro.inView} delay={100}>
               <h1
-                className="mt-4 text-[34px] font-semibold leading-[1.08] tracking-[-0.01em] text-[#14284b] sm:text-[42px] md:text-[48px]"
+                className="mt-4 text-[44px] font-semibold leading-[1.08] tracking-[-0.01em] text-[#14284b] sm:text-[48px] md:text-[54px]"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 Your property is more than a value on paper.
@@ -309,14 +309,14 @@ export default function PropertyRolePage() {
             </Reveal>
 
             <Reveal inView={intro.inView} delay={200}>
-              <p className="mt-5 max-w-[470px]   leading-[1.65] text-slate-600">
+              <p className="mt-5 max-w-[470px] text-[20px]  leading-[1.65] text-slate-600">
                 A home, apartment, investment property or plot of land can play
                 several roles in your next chapter.
               </p>
             </Reveal>
 
             <Reveal inView={intro.inView} delay={300}>
-              <p className="mt-3 max-w-[470px]   leading-[1.65] text-slate-600">
+              <p className="mt-3 max-w-[470px] text-[20px]  leading-[1.65] text-slate-600">
                 It may become available capital for a purchase abroad. It may
                 provide rental income. It may remain your swiss base. It may
                 offer renovation, development or densification potential. In
@@ -357,7 +357,7 @@ export default function PropertyRolePage() {
               <Reveal inView={question.inView}>
                 <div className="relative border-l-2 border-[#14284b]/80 pl-5">
 
-                  <p className="text-[12.5px] text-slate-600">
+                  <p className="text-[16.5px] text-slate-600">
                     The first question is therefore not simply:
                   </p>
 
@@ -368,7 +368,7 @@ export default function PropertyRolePage() {
                     &lsquo;How much is my property worth?&rsquo;
                   </p>
 
-                  <p className="mt-1 text-[12.5px] text-slate-600">
+                  <p className="mt-1 text-[16.5px] text-slate-600">
                     It is:
                   </p>
 

@@ -1,51 +1,182 @@
+"use client";
+
 import Reveal from "./Reveal";
+import "./howworks.css";
+
+import {
+  FileText,
+  Users,
+  MessageSquare,
+  Flag,
+  ShieldCheck,
+  MapPin,
+  LockKeyhole,
+  ClipboardList,
+  Star,
+  ChevronRight,
+} from "lucide-react";
 
 const steps = [
-  { n: "01", t: "Tell us about your project", d: "Share your dreams, timeline and the kind of help you are looking for." },
-  { n: "02", t: "We identify the right local support", d: "We connect you with an Angel in your chosen destination." },
-  { n: "03", t: "Have a practical local conversation", d: "Ask your questions and receive honest, first-hand insight." },
-  { n: "04", t: "Move forward with the right people", d: "Continue with trusted local professionals when you are ready." },
+  {
+    n: "01",
+    t: "Tell us about your project",
+    d: "Share your dreams, timeline and the kind of help you are looking for.",
+    icon: FileText,
+  },
+  {
+    n: "02",
+    t: "We identify the right local support",
+    d: "We connect you with an Angel in your chosen destination.",
+    icon: Users,
+  },
+  {
+    n: "03",
+    t: "Have a practical local conversation",
+    d: "Ask your questions and receive honest, first-hand insight.",
+    icon: MessageSquare,
+  },
+  {
+    n: "04",
+    t: "Move forward with the right people",
+    d: "Continue with trusted local professionals when you are ready.",
+    icon: Flag,
+  },
 ];
-const stdIcons = [
-  <svg key="i1" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>,
-  <svg key="i2" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>,
-  <svg key="i3" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>,
-  <svg key="i4" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>,
-  <svg key="i5" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>,
+
+const standards = [
+  {
+    title: "Identity verified",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Local knowledge validated",
+    icon: MapPin,
+  },
+  {
+    title: "Confidentiality trained",
+    icon: LockKeyhole,
+  },
+  {
+    title: "Conflicts disclosed",
+    icon: ClipboardList,
+  },
+  {
+    title: "Quality reviewed",
+    icon: Star,
+  },
 ];
-const standards = ["Identity verified", "Local knowledge validated", "Confidentiality trained", "Conflicts disclosed", "Quality reviewed"];
 
 export default function HowItWorks() {
   return (
-    <section className="section" id="how">
-      <div className="container">
-        <Reveal><p className="eyebrow" style={{ textAlign: "center" }}>How the angel connection works</p></Reveal>
-        <Reveal delay={0.08}>
-          <p className="lead" style={{ textAlign: "center", maxWidth: 640, margin: "0.5rem auto 0" }}>
-            The journey shows when angels support you. These four steps show how the connection begins.</p>
+    <section className="section how-section" id="how">
+      <div className="how-container">
+
+        {/* Main heading */}
+        <Reveal>
+          <header className="how-header">
+            <span className="how-eyebrow">
+              THE 2MORROW EXPERIENCE
+            </span>
+
+            <h2 className="how-title">
+              How the Angel Connection Works
+            </h2>
+
+            <p className="how-subtitle">
+              The Journey shows when Angel&apos;s support you.
+              These four steps show how the connection begins.
+            </p>
+          </header>
         </Reveal>
-        <div className="steps">
-          {steps.map((s, i) => (
-            <Reveal key={s.n} delay={0.1 + i * 0.08}>
-              <div className="card step">
-                <div className="step__num">{s.n}</div>
-                <h4>{s.t}</h4>
-                <p>{s.d}</p>
-              </div>
-            </Reveal>
-          ))}
+
+        {/* Four connection steps */}
+        <div className="how-steps">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+
+            return (
+              <Reveal
+                key={step.n}
+                delay={0.1 + index * 0.12}
+              >
+                <article className="how-step">
+
+                  {/* Icon */}
+                  <div className="how-step__icon">
+                    <Icon
+                      size={34}
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  {/* Content */}
+                  <div className="how-step__content">
+                    <span className="how-step__number">
+                      {step.n}
+                    </span>
+
+                    <h3 className="how-step__title">
+                      {step.t}
+                    </h3>
+
+                    <p className="how-step__description">
+                      {step.d}
+                    </p>
+                  </div>
+
+                  {/* Arrow separator */}
+                  {index !== steps.length - 1 && (
+                    <div className="how-step__arrow" aria-hidden="true">
+                      <ChevronRight size={27} strokeWidth={2} />
+                    </div>
+                  )}
+
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <Reveal delay={0.15}>
-          <h3 className="h3" style={{ textAlign: "center", marginTop: "3.2rem" }}>Every connection is protected by clear standards</h3>
+        {/* Standards panel */}
+        <Reveal delay={0.2}>
+          <div className="standards-panel">
+
+            <h3 className="standards-panel__title">
+              Every Connection Is Protected by Clear Standards
+            </h3>
+
+            <div className="standards-grid">
+              {standards.map((standard, index) => {
+                const Icon = standard.icon;
+
+                return (
+                  <div
+                    key={standard.title}
+                    className="standard-item"
+                    style={{
+                      animationDelay: `${index * 100}ms`,
+                    }}
+                  >
+                    <div className="standard-item__icon">
+                      <Icon
+                        size={37}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <p className="standard-item__title">
+                      {standard.title}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+          </div>
         </Reveal>
-        <div className="standards">
-          {standards.map((s, i) => (
-            <Reveal key={s} delay={0.1 + i * 0.06}>
-              <div className="std">{stdIcons[i]}<p>{s}</p></div>
-            </Reveal>
-          ))}
-        </div>
+
       </div>
     </section>
   );

@@ -33,9 +33,10 @@ export default function DestinationGrid() {
     [status, q]
   );
   return (
-    <section className="section" id="destinations" style={{backgroundColor: "#f8f9fa", paddingTop: "4rem", paddingBottom: "4rem"}}>
-      <div className="container">
-        <Reveal><h2 className="h2">Find local support in your destination</h2></Reveal>
+    <section className="section" id="destinations" style={{backgroundColor: "#f8fafc", paddingTop: "6rem", paddingBottom: "6rem"}}>
+      <div className="container max-w-[1180px]">
+        <Reveal><p className="eyebrow mb-4 uppercase tracking-[0.18em]">Local support, wherever you are headed</p></Reveal>
+        <Reveal delay={0.05}><h2 className="h2 max-w-[760px] !text-[clamp(2.2rem,4vw,3.8rem)] !leading-[1.05] text-[#12314f]">Find local support in your destination</h2></Reveal>
         <Reveal delay={0.08}>
           <p className="lead" style={{ marginTop: "0.5rem" }}>Explore our current locations. More destinations are joining soon.</p>
         </Reveal>

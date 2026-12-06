@@ -13,28 +13,7 @@ import {
   ArrowRight,
   Shield,
 } from "lucide-react";
-
-
-interface Property {
-  id: number;
-  title: string;
-  location: string;
-  price: number;
-  area: number;
-  bedrooms: number;
-  bathrooms: number;
-  type: string;
-  lifestyle: string[];
-  image: string;
-  currency?: string;
-  verified: boolean;
-  available: boolean;
-  matchScore: number;
-  matchLabel: string;
-  features: string[];
-  documents: number;
-  coordinates: { lat: number; lng: number };
-}
+import type { Property } from "@/lib/property-listing";
 
 interface PropertyCardProps {
   property: Property;
@@ -155,7 +134,7 @@ export default function PropertyCard({
             {property.documents} Of 5 documents available
           </span>
           <Link href={`/property-details?id=${property.id}`} className="text-sky-500 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
-            View
+            More details
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

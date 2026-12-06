@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 
 export default function QuoteBand() {
   return (
-    <section className="section quoteband">
-      <div className="container split">
+    <section className="section quoteband overflow-hidden">
+      <div className="container split max-w-[1180px] !gap-14">
 {/* Local Image */}
         <Reveal className="reveal-r" delay={0.15}>
           <div className="group relative h-[300px] w-full overflow-hidden rounded-2xl sm:h-[360px] lg:h-[420px]">

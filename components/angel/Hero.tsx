@@ -8,11 +8,11 @@ export default function Hero() {
     <section
       id="top"
       className="
-        relative isolate flex min-h-[400px] w-full
+        relative isolate flex min-h-[520px] w-full
         items-center overflow-hidden
         bg-[#002b46]
-        py-20 sm:min-h-[400px] sm:py-24
-        lg:min-h-[300px] lg:py-28
+        py-20 sm:min-h-[560px] sm:py-24
+        lg:min-h-[620px] lg:py-28
       "
     >
       {/* Background Image */}
@@ -25,6 +25,7 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-center"
         />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_38%,rgba(73,201,173,0.16),transparent_28%)]" />
       </div>
 
       {/* Main Dark Blue Gradient */}
@@ -59,9 +60,9 @@ export default function Hero() {
           <Reveal>
             <p
               className="
-                mb-7 text-[11px] font-semibold
+                mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-[11px] font-semibold
                 uppercase tracking-[0.16em]
-                text-[#00d5a5]
+                      text-[#72e3c5] backdrop-blur-md
                 sm:text-xs
               "
             >

@@ -1,0 +1,427 @@
+/* ============================================
+   2MORROW CTA BANNERS
+============================================ */
+
+.cta-banner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 250px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  background-color: #073252;
+}
+
+/* Background image layer */
+
+.cta-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  transform: scale(1.01);
+  transition: transform 1.2s ease;
+}
+
+.cta-banner:hover::before {
+  transform: scale(1.035);
+}
+
+/* ============================================
+   BACKGROUND IMAGE PATHS
+============================================ */
+
+.cta-banner--angel::before {
+  background-image: url("/images/become-angel-bg.jpg");
+  background-position: center 48%;
+}
+
+.cta-banner--final::before {
+  background-image: url("/images/become-angel-bg.jpg");
+  background-position: center 52%;
+}
+
+/* ============================================
+   OVERLAYS
+============================================ */
+
+.cta-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 39, 65, 0.99) 0%,
+      rgba(4, 47, 77, 0.96) 30%,
+      rgba(5, 54, 86, 0.78) 48%,
+      rgba(5, 54, 86, 0.12) 78%,
+      rgba(5, 54, 86, 0.08) 100%
+    );
+}
+
+.cta-banner__overlay--final {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 37, 63, 0.97) 0%,
+      rgba(4, 45, 74, 0.91) 42%,
+      rgba(4, 47, 77, 0.62) 70%,
+      rgba(4, 47, 77, 0.42) 100%
+    );
+}
+
+/* ============================================
+   CONTAINER
+============================================ */
+
+.cta-banner__container {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 34px 40px;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.cta-banner__content {
+  max-width: 650px;
+}
+
+/* ============================================
+   TYPOGRAPHY
+============================================ */
+
+.cta-banner__heading {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(25px, 2.1vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+}
+
+.cta-banner__subheading {
+  margin: 8px 0 0;
+
+  color: #e0f0fc;
+
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.cta-banner__description {
+  max-width: 580px;
+  margin: 13px 0 0;
+
+  color: rgba(231, 243, 251, 0.85);
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+
+.cta-banner__action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-banner__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 48px;
+  padding: 0 25px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  background: #08c99e;
+  color: #032e40;
+
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 18px rgba(0, 201, 158, 0.15);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.cta-banner__button:hover {
+  background: #20e0b5;
+  color: #032e40;
+
+  box-shadow: 0 8px 25px rgba(0, 201, 158, 0.27);
+  transform: translateY(-3px);
+}
+
+.cta-banner__button svg {
+  transition: transform 0.3s ease;
+}
+
+.cta-banner__button:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   FINAL CTA
+============================================ */
+
+.cta-banner__container--final {
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 30px;
+}
+
+.cta-banner__content--final {
+  max-width: 760px;
+}
+
+.cta-banner__buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  margin-top: 22px;
+}
+
+.cta-banner__button--outline {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: none;
+
+  backdrop-filter: blur(8px);
+}
+
+.cta-banner__button--outline:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   HANDWRITTEN MESSAGE
+============================================ */
+
+.cta-banner__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+.cta-banner__message span {
+  color: rgba(255, 255, 255, 0.95);
+
+  font-family: "Segoe Print", "Bradley Hand", cursive;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.cta-banner__message strong {
+  display: block;
+  margin-top: 8px;
+
+  color: #08d5ae;
+
+  font-family: "Segoe Print", "Bradley Hand", cursive;
+  font-size: clamp(18px, 1.65vw, 25px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 900px) {
+  .cta-banner {
+    min-height: 260px;
+  }
+
+  .cta-banner__container {
+    padding: 32px 28px;
+    grid-template-columns: 1fr 0.65fr;
+    gap: 22px;
+  }
+
+  .cta-banner__heading {
+    font-size: 25px;
+  }
+
+  .cta-banner__description {
+    font-size: 12px;
+  }
+
+  .cta-banner__button {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+
+  .cta-banner__container--final {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 650px) {
+  .cta-banner {
+    min-height: auto;
+  }
+
+  .cta-banner__container,
+  .cta-banner__container--final {
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    padding: 48px 22px;
+  }
+
+  .cta-banner__content,
+  .cta-banner__content--final {
+    max-width: 100%;
+  }
+
+  .cta-banner__heading {
+    font-size: clamp(25px, 6vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+  }
+
+  .cta-banner__subheading {
+    font-size: 15px;
+  }
+
+  .cta-banner__description {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .cta-banner__action {
+    justify-content: flex-start;
+  }
+
+  .cta-banner__buttons {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .cta-banner__button {
+    min-height: 46px;
+    padding: 0 19px;
+    font-size: 12px;
+  }
+
+  .cta-banner__message {
+    align-items: flex-start;
+    text-align: left;
+
+    margin-top: 5px;
+    transform: rotate(-2deg);
+  }
+
+  .cta-banner__message span {
+    font-size: 17px;
+  }
+
+  .cta-banner__message strong {
+    font-size: 20px;
+  }
+
+  /* Stronger overlay for mobile readability */
+  .cta-banner__overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(3, 39, 65, 0.96),
+      rgba(4, 47, 77, 0.8)
+    );
+  }
+
+  .cta-banner__overlay--final {
+    background: linear-gradient(
+      90deg,
+      rgba(3, 37, 63, 0.96),
+      rgba(4, 45, 74, 0.82)
+    );
+  }
+}
+
+/* ============================================
+   SMALL MOBILE
+============================================ */
+
+@media (max-width: 380px) {
+  .cta-banner__container,
+  .cta-banner__container--final {
+    padding: 40px 17px;
+  }
+
+  .cta-banner__heading {
+    font-size: 24px;
+  }
+
+  .cta-banner__buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cta-banner__button {
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-banner::before,
+  .cta-banner__button,
+  .cta-banner__button svg {
+    transition: none !important;
+  }
+}

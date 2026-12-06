@@ -280,7 +280,7 @@ export default function RegistrationModal({
   };
 
   const inputClass =
-    "h-[52px] w-full rounded-xl border border-[#dfeaf2] bg-[#f8fbfd] pl-11 pr-4 text-[13px] text-[#203b60] outline-none transition placeholder:text-[#9aaabd] focus:border-[#5dade2] focus:bg-white focus:ring-4 focus:ring-[#2780c3]/[0.1]";
+    "h-[52px] w-full rounded-xl border border-[#dfeaf2] bg-[#f8fbfd] pl-11 pr-4 text-[15px] text-[#203b60] outline-none transition placeholder:text-[#9aaabd] focus:border-[#5dade2] focus:bg-white focus:ring-4 focus:ring-[#2780c3]/[0.1]";
 
   return (
     <AnimatePresence>
@@ -330,10 +330,10 @@ export default function RegistrationModal({
             {/* LEFT VISUAL PANEL */}
             <aside className="relative hidden w-[40%] shrink-0 overflow-hidden bg-[#0c2854] text-white md:flex md:flex-col md:justify-between">
               <img
-                src="/images/property.png"
+                src="/images/registration-image.png"
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-center opacity-60"
               />
 
               <div className="absolute inset-0 bg-gradient-to-b from-[#061a30]/85 via-[#061a30]/45 to-[#061a30]/95" />
@@ -348,7 +348,7 @@ export default function RegistrationModal({
                 {/* <p className="text-xl font-semibold tracking-tight text-white">
                   2morrow
                 </p> */}
-                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#aed6f1]">
+                <p className="mt-1 text-[15px] font-semibold uppercase tracking-[0.22em] text-[#aed6f1]">
                   Your next chapter
                 </p>
               </div>
@@ -358,7 +358,7 @@ export default function RegistrationModal({
                   <User size={22} />
                 </div>
 
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#aed6f1]">
+                <p className="mb-3 text-[15px] font-bold uppercase tracking-[0.2em] text-[#aed6f1]">
                   Begin your journey
                 </p>
 
@@ -373,7 +373,7 @@ export default function RegistrationModal({
                 </p>
 
                 <div className="mt-8 rounded-2xl border border-white/20 bg-white/[0.09] p-4 backdrop-blur-lg">
-                  <div className="flex items-center gap-3 text-[11px] text-white/80">
+                  <div className="flex items-center gap-3 text-[13px] text-white/80">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#5dade2]/20 text-[#aed6f1]">
                       <Check size={15} />
                     </span>
@@ -387,10 +387,10 @@ export default function RegistrationModal({
             <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
               <header className="flex shrink-0 items-center justify-between border-b border-[#e9f0f5] px-5 py-4 sm:px-8 sm:py-5">
                 <div>
-                  <p className="text-[11px] font-semibold text-[#2780c3]">
+                  <p className="text-[13px] font-semibold text-[#2780c3]">
                     2morrow
                   </p>
-                  <p className="mt-0.5 text-[10px] text-[#8b9aab]">
+                  <p className="mt-0.5 text-[15px] text-[#8b9aab]">
                     Create your account
                   </p>
                 </div>
@@ -420,7 +420,7 @@ export default function RegistrationModal({
                 <div className="mb-7">
                   <div className="mb-5 flex items-center gap-2">
                     <span className="h-px w-7 bg-[#2780c3]" />
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2780c3]">
+                    <span className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#2780c3]">
                       Get started with 2morrow
                     </span>
                   </div>
@@ -443,7 +443,7 @@ export default function RegistrationModal({
                   <div>
                     <label
                       htmlFor="register-name"
-                      className="mb-2 block text-[12px] font-semibold text-[#263e5c]"
+                      className="mb-2 block text-[15px] font-semibold text-[#263e5c]"
                     >
                       Full name
                     </label>
@@ -472,7 +472,7 @@ export default function RegistrationModal({
                   <div>
                     <label
                       htmlFor="register-email"
-                      className="mb-2 block text-[12px] font-semibold text-[#263e5c]"
+                      className="mb-2 block text-[15px] font-semibold text-[#263e5c]"
                     >
                       Email address
                     </label>
@@ -501,7 +501,7 @@ export default function RegistrationModal({
                   <div>
                     <label
                       htmlFor="register-phone"
-                      className="mb-2 block text-[12px] font-semibold text-[#263e5c]"
+                      className="mb-2 block text-[15px] font-semibold text-[#263e5c]"
                     >
                       Phone number
                     </label>
@@ -530,7 +530,7 @@ export default function RegistrationModal({
                   <div>
                     <label
                       htmlFor="register-password"
-                      className="mb-2 block text-[12px] font-semibold text-[#263e5c]"
+                      className="mb-2 block text-[15px] font-semibold text-[#263e5c]"
                     >
                       Password
                     </label>
@@ -576,7 +576,7 @@ export default function RegistrationModal({
                   <div>
                     <label
                       htmlFor="register-confirm-password"
-                      className="mb-2 block text-[12px] font-semibold text-[#263e5c]"
+                      className="mb-2 block text-[15px] font-semibold text-[#263e5c]"
                     >
                       Confirm password
                     </label>
@@ -634,7 +634,7 @@ export default function RegistrationModal({
                       className="mt-0.5 h-4 w-4 shrink-0 accent-[#2780c3]"
                     />
 
-                    <span className="text-[11px] leading-5 text-[#75859a]">
+                    <span className="text-[13px] leading-5 text-[#75859a]">
                       I agree to the{" "}
                       <a
                         href="/terms"
@@ -661,7 +661,7 @@ export default function RegistrationModal({
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-[12px] text-red-700"
+                      className="rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-[15px] text-red-700"
                     >
                       {error}
                     </p>
@@ -671,7 +671,7 @@ export default function RegistrationModal({
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group mt-2 inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#2780c3] to-[#1a5276] px-6 text-[13px] font-semibold text-white shadow-[0_7px_18px_rgba(39,128,195,.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(39,128,195,.27)] disabled:cursor-wait disabled:opacity-60"
+                    className="group mt-2 inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#2780c3] to-[#1a5276] px-6 text-[15px] font-semibold text-white shadow-[0_7px_18px_rgba(39,128,195,.2)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(39,128,195,.27)] disabled:cursor-wait disabled:opacity-60"
                   >
                     {loading ? "Creating account..." : "Create account"}
 
@@ -683,7 +683,7 @@ export default function RegistrationModal({
                   </button>
 
                   {/* LOGIN LINK */}
-                  <p className="pt-2 text-center text-[12px] text-[#75859a]">
+                  <p className="pt-2 text-center text-[15px] text-[#75859a]">
                     Already have an account?{" "}
                     <button
                       type="button"
@@ -698,7 +698,7 @@ export default function RegistrationModal({
                   </p>
                 </form>
 
-                <div className="mt-7 flex items-center justify-center gap-2 text-[10px] text-[#91a0af]">
+                <div className="mt-7 flex items-center justify-center gap-2 text-[15px] text-[#91a0af]">
                   <LockKeyhole size={13} />
                   Your information is kept secure and confidential.
                 </div>
@@ -715,7 +715,7 @@ export default function RegistrationModal({
                       <div className="mb-8">
                         <div className="mb-5 flex items-center gap-2">
                           <span className="h-px w-7 bg-[#2780c3]" />
-                          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2780c3]">
+                          <span className="text-[15px] font-bold uppercase tracking-[0.18em] text-[#2780c3]">
                             Email verification
                           </span>
                         </div>
@@ -768,7 +768,7 @@ export default function RegistrationModal({
                         {error && (
                           <p
                             role="alert"
-                            className="rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-[12px] text-red-700"
+                            className="rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-[15px] text-red-700"
                           >
                             {error}
                           </p>
@@ -796,7 +796,7 @@ export default function RegistrationModal({
                           setError("");
                         }}
                         disabled={loading}
-                        className="mt-5 w-full text-center text-[12px] font-semibold text-[#2780c3] hover:underline disabled:opacity-50"
+                        className="mt-5 w-full text-center text-[15px] font-semibold text-[#2780c3] hover:underline disabled:opacity-50"
                       >
                         Back to registration
                       </button>

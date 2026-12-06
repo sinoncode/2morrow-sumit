@@ -1,0 +1,601 @@
+/* ============================================
+   2MORROW ECOSYSTEM CYCLE
+============================================ */
+
+.ecosystem-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 85px 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 20%,
+      rgba(210, 235, 255, 0.34),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #eff7ff 0%,
+      #f8fbfe 60%,
+      #ffffff 100%
+    );
+}
+
+.ecosystem-container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+/* ============================================
+   LEFT CONTENT
+============================================ */
+
+.ecosystem-content {
+  max-width: 440px;
+  padding: 15px 0;
+}
+
+.ecosystem-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  color: #2780c3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+}
+
+.ecosystem-heading {
+  margin: 0;
+
+  color: #142e4f;
+
+  font-size: clamp(29px, 3vw, 37px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.ecosystem-description {
+  max-width: 370px;
+  margin: 19px 0 0;
+
+  color: #657589;
+
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Active information */
+
+.ecosystem-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  max-width: 380px;
+  margin-top: 28px;
+  padding: 14px 16px;
+
+  border-left: 2px solid #2780c3;
+  border-radius: 0 10px 10px 0;
+
+  background: rgba(255, 255, 255, 0.62);
+
+  transition: background 0.3s ease;
+}
+
+.ecosystem-insight__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-top: 6px;
+
+  border-radius: 50%;
+}
+
+.ecosystem-insight strong {
+  display: block;
+  margin-bottom: 4px;
+
+  color: #142e4f;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ecosystem-insight p {
+  margin: 0;
+
+  color: #718195;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   RIGHT CYCLE VISUAL
+============================================ */
+
+.ecosystem-visual {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.ecosystem-orbit {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+
+  min-height: 340px;
+}
+
+/* Orbit SVG */
+
+.ecosystem-orbit__svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.ecosystem-orbit__dashed {
+  animation: ecosystemOrbit 50s linear infinite;
+  transform-origin: center;
+}
+
+.ecosystem-orbit__solid {
+  animation: ecosystemDash 24s linear infinite;
+}
+
+/* Center message */
+
+.ecosystem-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 180px;
+
+  color: #193653;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(19px, 2vw, 23px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+.ecosystem-center span {
+  display: block;
+}
+
+/* ============================================
+   ORBIT NODES
+============================================ */
+
+.ecosystem-node {
+  position: absolute;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  max-width: 230px;
+  min-width: max-content;
+
+  padding: 5px 13px 5px 5px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  box-shadow:
+    0 4px 16px rgba(25, 66, 103, 0.035),
+    0 1px 3px rgba(25, 66, 103, 0.035);
+
+  color: #142e4f;
+  text-align: left;
+
+  cursor: pointer;
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ecosystem-node:hover,
+.ecosystem-node--active {
+  z-index: 5;
+
+  background: #ffffff;
+  border-color: rgba(39, 128, 195, 0.17);
+
+  box-shadow:
+    0 8px 24px rgba(25, 66, 103, 0.1),
+    0 2px 6px rgba(25, 66, 103, 0.045);
+
+  transform: translate(-50%, -50%) scale(1.045);
+}
+
+/* Node icon circle */
+
+.ecosystem-node__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: var(--node-color);
+
+  box-shadow: 0 3px 8px rgba(12, 40, 84, 0.08);
+
+  transition: transform 0.3s ease;
+}
+
+.ecosystem-node:hover .ecosystem-node__icon,
+.ecosystem-node--active .ecosystem-node__icon {
+  transform: rotate(-7deg) scale(1.08);
+}
+
+/* Node text */
+
+.ecosystem-node__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+
+  white-space: nowrap;
+}
+
+.ecosystem-node__text strong {
+  color: #142e4f;
+
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.ecosystem-node__text small {
+  color: #7b8998;
+
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Focus accessibility */
+
+.ecosystem-node:focus-visible {
+  outline: 3px solid rgba(39, 128, 195, 0.4);
+  outline-offset: 4px;
+}
+
+/* Mobile description hidden on desktop */
+
+.ecosystem-mobile-insight {
+  display: none;
+}
+
+/* ============================================
+   ANIMATIONS
+============================================ */
+
+@keyframes ecosystemOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ecosystemDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -200;
+  }
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 1000px) {
+  .ecosystem-section {
+    padding: 70px 22px;
+  }
+
+  .ecosystem-container {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 25px;
+  }
+
+  .ecosystem-heading {
+    font-size: 30px;
+  }
+
+  .ecosystem-orbit {
+    min-height: 310px;
+  }
+
+  .ecosystem-node {
+    gap: 7px;
+    padding-right: 9px;
+  }
+
+  .ecosystem-node__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ecosystem-node__text strong {
+    font-size: 9px;
+  }
+
+  .ecosystem-node__text small {
+    font-size: 8px;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 700px) {
+  .ecosystem-section {
+    padding: 65px 18px;
+  }
+
+  .ecosystem-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .ecosystem-content {
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ecosystem-eyebrow {
+    margin-bottom: 13px;
+    font-size: 9px;
+  }
+
+  .ecosystem-heading {
+    font-size: clamp(28px, 7vw, 36px);
+    line-height: 1.2;
+  }
+
+  .ecosystem-description {
+    max-width: 470px;
+    margin: 15px auto 0;
+    font-size: 13px;
+  }
+
+  /* The active description moves below the diagram */
+  .ecosystem-insight {
+    display: none;
+  }
+
+  .ecosystem-visual {
+    max-width: 520px;
+  }
+
+  .ecosystem-orbit {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* Hide the desktop orbit on mobile to prevent
+     labels from overlapping the circular path */
+  .ecosystem-orbit__svg {
+    display: none;
+  }
+
+  .ecosystem-center {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+
+    width: 100%;
+    min-height: 105px;
+
+    justify-content: center;
+    margin: 0 auto 20px;
+
+    font-size: 21px;
+  }
+
+  .ecosystem-orbit {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .ecosystem-node {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+
+    transform: none !important;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    border: 1px solid rgba(39, 128, 195, 0.09);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  .ecosystem-node:hover,
+  .ecosystem-node--active {
+    transform: translateY(-2px) !important;
+    border-color: rgba(39, 128, 195, 0.35);
+  }
+
+  .ecosystem-node__icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .ecosystem-node__text strong {
+    font-size: 10px;
+  }
+
+  .ecosystem-node__text small {
+    font-size: 9px;
+  }
+
+  /* Arrange the six stages into two columns */
+  .ecosystem-orbit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ecosystem-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .ecosystem-mobile-insight {
+    display: block;
+
+    margin-top: 17px;
+    padding: 15px 17px;
+
+    border: 1px solid rgba(39, 128, 195, 0.1);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    text-align: center;
+  }
+
+  .ecosystem-mobile-insight strong {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #142e4f;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .ecosystem-mobile-insight p {
+    margin: 0;
+
+    color: #718195;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE
+============================================ */
+
+@media (max-width: 400px) {
+  .ecosystem-section {
+    padding: 50px 14px;
+  }
+
+  .ecosystem-container {
+    gap: 23px;
+  }
+
+  .ecosystem-heading {
+    font-size: 27px;
+  }
+
+  .ecosystem-orbit {
+    gap: 8px;
+  }
+
+  .ecosystem-node {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .ecosystem-node__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ecosystem-node__icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ecosystem-node__text strong {
+    font-size: 9px;
+  }
+
+  .ecosystem-node__text small {
+    font-size: 8px;
+    white-space: normal;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-orbit__dashed,
+  .ecosystem-orbit__solid {
+    animation: none !important;
+  }
+
+  .ecosystem-node,
+  .ecosystem-node__icon {
+    transition: none !important;
+  }
+}

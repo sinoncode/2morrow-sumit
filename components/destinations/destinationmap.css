@@ -1,0 +1,375 @@
+/* =========================================
+   DESTINATION MAP
+========================================= */
+
+.destination-map {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 520px;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  background: #101c2b;
+
+  box-shadow:
+    0 20px 55px rgba(10, 35, 60, 0.16),
+    0 3px 12px rgba(10, 35, 60, 0.08);
+}
+
+.destination-map__canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark overlay for readable content */
+
+.destination-map::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(3, 14, 27, 0.7) 0%,
+      transparent 27%,
+      transparent 68%,
+      rgba(3, 14, 27, 0.38) 100%
+    );
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.destination-map__loading,
+.destination-map__error {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  background: #101c2b;
+
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.destination-map__error {
+  color: #ffb7b7;
+}
+
+/* =========================================
+   TOP LOCATION
+========================================= */
+
+.destination-map__top {
+  position: absolute;
+  top: 25px;
+  left: 26px;
+  right: 26px;
+
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  pointer-events: none;
+}
+
+.destination-map__location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #ffffff;
+}
+
+.destination-map__location-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(12px);
+}
+
+.destination-map__overline {
+  display: block;
+  margin-bottom: 4px;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.destination-map__location h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.destination-map__status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 30px;
+
+  background: rgba(8, 22, 37, 0.45);
+  backdrop-filter: blur(10px);
+
+  color: #ffffff;
+
+  font-size: 10px;
+}
+
+.destination-map__status span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #15d5a5;
+  box-shadow: 0 0 10px rgba(21, 213, 165, 0.7);
+}
+
+/* =========================================
+   MAP CONTROLS
+========================================= */
+
+.destination-map__controls {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px;
+
+  background: rgba(7, 23, 39, 0.78);
+  backdrop-filter: blur(14px);
+}
+
+.destination-map__controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.destination-map__controls button:hover {
+  color: #0ed2a5;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.destination-map__control-divider {
+  height: 1px;
+  margin: 2px 4px;
+
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================
+   MOVING INDICATOR
+========================================= */
+
+.destination-map__moving {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+
+  background: rgba(7, 23, 39, 0.78);
+  backdrop-filter: blur(12px);
+
+  color: #ffffff;
+
+  font-size: 11px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(-50%, 8px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+}
+
+.destination-map__moving.is-visible {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   MAPBOX CONTROL OVERRIDES
+========================================= */
+
+.destination-map .mapboxgl-ctrl-group {
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+
+  background: rgba(7, 23, 39, 0.8);
+}
+
+.destination-map .mapboxgl-ctrl-group button {
+  background-color: transparent;
+}
+
+.destination-map .mapboxgl-ctrl-group button span {
+  filter: invert(1);
+}
+
+.destination-map .mapboxgl-ctrl-attrib {
+  color: #ffffff;
+  background: rgba(7, 23, 39, 0.65);
+}
+
+.destination-map .mapboxgl-ctrl-attrib a {
+  color: #ffffff;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .destination-map {
+    height: 440px;
+    border-radius: 17px;
+  }
+
+  .destination-map__top {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .destination-map__location h3 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .destination-map {
+    height: 380px;
+    border-radius: 14px;
+  }
+
+  .destination-map__top {
+    top: 15px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .destination-map__location {
+    gap: 9px;
+  }
+
+  .destination-map__location-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .destination-map__location h3 {
+    font-size: 17px;
+  }
+
+  .destination-map__overline {
+    font-size: 8px;
+  }
+
+  .destination-map__status {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .destination-map__controls {
+    right: 12px;
+    bottom: 15px;
+  }
+
+  .destination-map__moving {
+    bottom: 15px;
+    left: 42%;
+    max-width: 190px;
+    white-space: nowrap;
+    font-size: 10px;
+  }
+}

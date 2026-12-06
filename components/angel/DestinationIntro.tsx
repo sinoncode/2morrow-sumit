@@ -7,21 +7,20 @@ import LocalExperience from "@/public/images/angel/classroom.jpg";
 
 export default function DestinationIntro() {
   return (
-    <section className="section">
-      <div className="container split">
+    <section className="section bg-white">
+      <div className="container !grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
 
         {/* Left Content */}
-        <div>
+        <div className="max-w-[560px]">
           <Reveal>
-            <p className="eyebrow">
+            <p className="eyebrow mb-5 text-[12px] uppercase tracking-[0.18em] text-[#587b96]">
               Local insight. A brighter tomorrow.
             </p>
           </Reveal>
 
           <Reveal delay={0.08}>
             <h2
-              className="h2"
-              style={{ margin: "0.6rem 0 1.2rem" }}
+              className="h2 !text-[clamp(2.35rem,4vw,4.25rem)] !leading-[1.02] text-[#12314f]"
             >
               A destination is more than a place on a map.
             </h2>

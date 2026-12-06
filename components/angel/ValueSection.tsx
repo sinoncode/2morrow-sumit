@@ -33,11 +33,12 @@ const no = [
 
 export default function ValueSection() {
   return (
-    <section className="section" style={{ background: "var(--soft)" }}>
-      <div className="container">
-        <Reveal><p className="eyebrow">The value of a local angel</p></Reveal>
-        <Reveal delay={0.08}><h2 className="h2">More than information. A human perspective.</h2></Reveal>
-        <div className="pillars">
+    <section className="section overflow-hidden bg-[#f4f8fb]">
+      <div className="pointer-events-none absolute left-[-140px] top-24 h-[320px] w-[320px] rounded-full bg-[#9edacb]/20 blur-3xl" />
+      <div className="container relative max-w-[1180px]">
+        <Reveal><p className="eyebrow mb-4 uppercase tracking-[0.18em]">The value of a local angel</p></Reveal>
+        <Reveal delay={0.08}><h2 className="h2 max-w-[780px] !text-[clamp(2.2rem,4vw,3.8rem)] !leading-[1.05] text-[#12314f]">More than information. A human perspective.</h2></Reveal>
+        <div className="pillars mt-10">
           {pillars.map((p, i) => (
             <Reveal key={p.t} delay={0.1 + i * 0.08}>
               <div className="card pillar">

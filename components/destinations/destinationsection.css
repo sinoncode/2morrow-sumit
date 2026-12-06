@@ -1,0 +1,357 @@
+/* =========================================
+   DESTINATION SECTION
+========================================= */
+
+.destination-section {
+  padding: 90px 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f7fafc 0%,
+      #ffffff 100%
+    );
+}
+
+/* =========================================
+   DESTINATION TABS
+========================================= */
+
+.destination-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+.destination-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 20px;
+
+  border: 1px solid #e2eaf0;
+  border-radius: 50px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.destination-tab:hover {
+  border-color: #2780c3;
+  color: #2780c3;
+  transform: translateY(-2px);
+}
+
+.destination-tab--active {
+  border-color: #2780c3;
+  background: #2780c3;
+
+  color: #ffffff;
+
+  box-shadow: 0 5px 18px rgba(39, 128, 195, 0.2);
+}
+
+/* =========================================
+   DESTINATION INFORMATION
+========================================= */
+
+.destination-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  margin-top: 22px;
+  padding: 22px 25px;
+
+  border: 1px solid #e8eef3;
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  box-shadow: 0 5px 20px rgba(20, 46, 79, 0.035);
+}
+
+.destination-info__label {
+  color: #2780c3;
+
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.8px;
+}
+
+.destination-info h3 {
+  margin: 5px 0;
+
+  color: #142e4f;
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.destination-info p {
+  margin: 0;
+
+  color: #718195;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Download button */
+
+.destination-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  padding: 13px 22px;
+
+  border-radius: 50px;
+
+  background: #08c99e;
+
+  color: #053e3a;
+
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.destination-download:hover {
+  background: #20e0b5;
+  box-shadow: 0 7px 20px rgba(8, 201, 158, 0.2);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .destination-section {
+    padding: 65px 0;
+  }
+
+  .destination-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+
+    overflow-x: auto;
+
+    padding: 5px 2px 12px;
+
+    scrollbar-width: thin;
+  }
+
+  .destination-tab {
+    flex-shrink: 0;
+  }
+
+  .destination-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .destination-download {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .destination-section {
+    padding: 50px 0;
+  }
+
+  .destination-info {
+    padding: 18px;
+  }
+
+  .destination-info h3 {
+    font-size: 19px;
+  }
+}
+
+
+/* =========================================
+   DESTINATION MAP HERO HEADING
+========================================= */
+
+.destination-map__hero {
+  position: absolute;
+  z-index: 3;
+
+  top: 12%;
+  left: 2%;
+
+  width: 96%;
+
+  pointer-events: none;
+}
+
+.destination-map__hero h2 {
+  margin: 0;
+
+  width: 100%;
+
+  font-size: clamp(2.5rem, 8.5vw, 6.2rem);
+  font-weight: 850;
+
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+
+  text-transform: uppercase;
+
+  background: linear-gradient(
+    110deg,
+    #2780c3 5%,
+    #43a8db 45%,
+    #6ce2c8 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 3px 8px rgba(17, 67, 110, 0.12));
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DOWNLOAD E-BOOK BUTTON
+========================================= */
+
+.destination-map__download {
+  position: absolute;
+  z-index: 4;
+
+  left: 2px;
+  bottom: 3px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+  padding: 20px 45px;
+
+  border: 1px solid rgba(39, 128, 195, 0.8);
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  color: #2780c3;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 4px 12px rgba(12, 40, 84, 0.08),
+    0 1px 3px rgba(12, 40, 84, 0.04);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.destination-map__download:hover {
+  background: #2780c3;
+  border-color: #2780c3;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 10px 25px rgba(39, 128, 195, 0.3),
+    0 3px 8px rgba(12, 40, 84, 0.12);
+}
+
+.destination-map__download svg {
+  transition: transform 0.3s ease;
+}
+
+.destination-map__download:hover svg {
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .destination-map__hero {
+    top: 15%;
+    left: 4%;
+    width: 92%;
+  }
+
+  .destination-map__hero h2 {
+    font-size: clamp(2.3rem, 10vw, 4.5rem);
+    letter-spacing: -0.04em;
+  }
+
+  .destination-map__download {
+    left: 15px;
+    bottom: 18px;
+
+    min-height: 40px;
+    padding: 9px 19px;
+
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .destination-map__hero {
+    top: 18%;
+    left: 5%;
+    width: 90%;
+  }
+
+  .destination-map__hero h2 {
+    font-size: clamp(2rem, 11vw, 3.3rem);
+    line-height: 1;
+  }
+
+  .destination-map__download {
+    left: 12px;
+    bottom: 14px;
+
+    min-height: 38px;
+    padding: 8px 16px;
+
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destination-map__download,
+  .destination-map__download svg {
+    transition: none;
+  }
+}

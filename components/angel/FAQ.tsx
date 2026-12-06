@@ -15,8 +15,9 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="section" id="faq">
-      <div className="container">
-        <Reveal><h2 className="h2">Frequently asked questions</h2></Reveal>
+      <div className="container max-w-[980px]">
+        <Reveal><p className="eyebrow mb-4 text-center uppercase tracking-[0.18em]">Need to know</p></Reveal>
+        <Reveal delay={0.06}><h2 className="h2 text-center !text-[clamp(2.2rem,4vw,3.6rem)] !leading-[1.05]">Frequently asked questions</h2></Reveal>
         <div className="faq__list">
           {faqs.map((f, i) => (
             <Reveal key={f.q} delay={0.05 + i * 0.05}>

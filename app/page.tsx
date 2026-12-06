@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Fragment } from "react";
 import Image from "next/image";
+import "mapbox-gl/dist/mapbox-gl.css";
+
 import {
   Search,
   Heart,
@@ -34,6 +36,7 @@ import {
 
 
 import HeroBanner from "@/public/images/hero-banner.png"
+import DestinationSection from "@/components/destinations/DestinationSection";
 
 import personImage from "@/public/images/life-project/person1.png";
 import lifestyleImage from "@/public/images/life-project/person2.png";
@@ -61,6 +64,7 @@ import proof from "@/public/images/proof.png"
 import heart from "@/public/images/image 621.png"
 
 import journeyPath from "@/public/journey/road.png";
+import LatestProperties from "@/components/home/LatestProperties";
 
 // Animation variants
 const fadeInUp = {
@@ -88,6 +92,59 @@ const scaleIn = {
   animate: { opacity: 1, scale: 1 },
   transition: { duration: 0.5, ease: "easeOut" },
 };
+
+export interface Destination {
+  id: string;
+  name: string;
+  center: [number, number];
+  zoom: number;
+  ebook: string;
+}
+
+export const destinations: Destination[] = [
+  {
+    id: "switzerland",
+    name: "Switzerland",
+    center: [8.2275, 46.8182],
+    zoom: 6,
+    ebook: "/ebooks/switzerland.pdf",
+  },
+  {
+    id: "france",
+    name: "France",
+    center: [2.2137, 46.2276],
+    zoom: 5.2,
+    ebook: "/ebooks/france.pdf",
+  },
+  {
+    id: "portugal",
+    name: "Portugal",
+    center: [-8.2245, 39.3999],
+    zoom: 6,
+    ebook: "/ebooks/portugal.pdf",
+  },
+  {
+    id: "spain",
+    name: "Spain",
+    center: [-3.7492, 40.4637],
+    zoom: 5.5,
+    ebook: "/ebooks/spain.pdf",
+  },
+  {
+    id: "italy",
+    name: "Italy",
+    center: [12.5674, 41.8719],
+    zoom: 5.5,
+    ebook: "/ebooks/italy.pdf",
+  },
+  {
+    id: "germany",
+    name: "Germany",
+    center: [10.4515, 51.1657],
+    zoom: 5.5,
+    ebook: "/ebooks/germany.pdf",
+  },
+];
 
 export default function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -206,33 +263,6 @@ export default function HomePage() {
       icon: Handshake,
       title: "Responsibility",
       desc: "Creating processes people can understand and professionals can depend on.",
-    },
-  ];
-
-  const properties = [
-    {
-      image: "/api/placeholder/400/300",
-      tags: ["Purchase", "Sell", "Relocation"],
-      title: "Swiss property sold retirement property acquired.",
-      subtitle: "Relocation coordinated",
-    },
-    {
-      image: "/api/placeholder/400/300",
-      tags: ["Purchase", "Sell", "Relocation"],
-      title: "Swiss property sold retirement property acquired.",
-      subtitle: "Relocation coordinated",
-    },
-    {
-      image: "/api/placeholder/400/300",
-      tags: ["Purchase", "Sell", "Relocation"],
-      title: "Swiss property sold retirement property acquired.",
-      subtitle: "Relocation coordinated",
-    },
-    {
-      image: "/api/placeholder/400/300",
-      tags: ["Purchase", "Sell", "Relocation"],
-      title: "Swiss property sold retirement property acquired.",
-      subtitle: "Relocation coordinated",
     },
   ];
 
@@ -690,7 +720,7 @@ export default function HomePage() {
       </section>
 
       {/* Your Destination Map */}
-      <section className="py-20 bg-gray-50">
+      {/* <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -751,7 +781,8 @@ export default function HomePage() {
             </div>
           </motion.div>
         </div>
-      </section>
+      </section> */}
+      <DestinationSection />
 
       {/* Your Property today Can Help Finance your life Tomorrow */}
       <section className="py-20 bg-white">
@@ -1050,74 +1081,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Last Properties Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Last <span className="text-sky-500">properties</span>
-            </h2>
-            <p className="text-gray-600">
-              A vision is only valuable when it works in real life.
-              <br />
-              Trust should never be built on slogans
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={staggerContainer}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {properties.map((prop, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeInUp}
-                whileHover={{ y: -10 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer"
-              >
-                <div className="relative">
-                  <img
-                    src={prop.image}
-                    alt="Property"
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="absolute top-3 left-3 flex gap-2">
-                    {prop.tags.map((tag, tagIdx) => (
-                      <span
-                        key={tagIdx}
-                        className={`px-3 py-1 rounded-full text-xs font-semibold ${tag === "Purchase"
-                          ? "bg-sky-500 text-white"
-                          : tag === "Sell"
-                            ? "bg-green-500 text-white"
-                            : "bg-orange-500 text-white"
-                          }`}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="p-4">
-                  <p className="text-sm text-gray-600 mb-1">{prop.title}</p>
-                  <p className="text-xs text-gray-500 mb-3">{prop.subtitle}</p>
-                  <button className="text-sky-500 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
-                    More details <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      <LatestProperties limit={4} />
 
 
 

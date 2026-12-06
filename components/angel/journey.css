@@ -1,0 +1,367 @@
+/* =========================================
+   2MORROW JOURNEY SECTION
+========================================= */
+
+.journey {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 110px 0 100px;
+  background: #f4faff;
+}
+
+/* Scenic background image */
+
+.journey__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(244, 250, 255, 0.48) 55%,
+      rgba(255, 255, 255, 0.88) 100%
+    ),
+    url("/images/journey-scenic-bg.webp");
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+
+  opacity: 0.95;
+}
+
+/* Main content */
+
+.journey__container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading */
+
+.journey__heading {
+  max-width: 780px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.journey__eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #2780c3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.journey__title {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #0c2854;
+  line-height: 1.15;
+}
+
+.journey__title span {
+  color: #2780c3;
+}
+
+.journey__subtitle {
+  max-width: 580px;
+  margin: 20px auto 0;
+  color: #526b82;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Graph container */
+
+.journey__wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+
+  padding: 35px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow:
+    0 20px 70px rgba(20, 65, 105, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.journey__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Animated journey line */
+
+.j-path {
+  stroke-dasharray: 1500;
+  stroke-dashoffset: 1500;
+  transition: stroke-dashoffset 2.5s ease;
+}
+
+.journey__wrap.drawn .j-path {
+  stroke-dashoffset: 0;
+}
+
+/* Journey nodes */
+
+.j-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.j-node__pulse {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s ease;
+}
+
+.j-node:hover .j-node__pulse,
+.j-node:focus .j-node__pulse {
+  opacity: 1;
+  animation: journeyPulse 1.5s infinite;
+}
+
+.j-node .core {
+  transition:
+    r 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease;
+}
+
+.j-node:hover .core,
+.j-node:focus .core {
+  r: 10;
+  fill: #17b890;
+  stroke: #ffffff;
+}
+
+.j-node__label {
+  fill: #0c2854;
+  font-size: 15px;
+  font-weight: 650;
+  pointer-events: none;
+}
+
+/* Tooltip */
+
+.j-tip {
+  position: absolute;
+  z-index: 10;
+
+  width: max-content;
+  max-width: 260px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 14px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 13px;
+
+  background: rgba(12, 40, 84, 0.94);
+  color: #ffffff;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  box-shadow: 0 12px 35px rgba(12, 40, 84, 0.2);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.j-tip.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.j-tip strong {
+  color: #b5ffe1;
+  font-size: 14px;
+}
+
+/* Legend */
+
+.j-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 32px;
+
+  max-width: 950px;
+  margin: 40px auto 0;
+  padding: 18px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.j-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: #526b82;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lg-dot {
+  display: inline-block;
+  flex-shrink: 0;
+
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+}
+
+.lg-dot--handoff {
+  border: 2px dashed #7d95a8;
+  background: #ffffff;
+  box-sizing: content-box;
+}
+
+/* Animations */
+
+@keyframes journeyPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .journey {
+    padding: 85px 0;
+  }
+
+  .journey__heading {
+    margin-bottom: 45px;
+  }
+
+  .journey__wrap {
+    padding: 30px 15px;
+    overflow-x: auto;
+  }
+
+  .journey__svg {
+    min-width: 850px;
+  }
+
+  .j-tip {
+    display: none;
+  }
+
+  .j-legend {
+    gap: 15px 22px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .journey {
+    padding: 70px 0;
+  }
+
+  .journey__background {
+    background-position: center bottom;
+    background-size: auto 75%;
+  }
+
+  .journey__heading {
+    padding: 0 10px;
+    margin-bottom: 35px;
+  }
+
+  .journey__eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .journey__subtitle {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .journey__wrap {
+    padding: 20px 10px;
+    border-radius: 18px;
+  }
+
+  .journey__svg {
+    min-width: 760px;
+  }
+
+  .j-legend {
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 17px;
+    margin-top: 25px;
+  }
+
+  .j-legend span {
+    width: 100%;
+    font-size: 12px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .j-path {
+    transition: none;
+    stroke-dashoffset: 0;
+  }
+
+  .j-node__pulse {
+    animation: none !important;
+  }
+
+  .j-tip {
+    transition: none;
+  }
+}

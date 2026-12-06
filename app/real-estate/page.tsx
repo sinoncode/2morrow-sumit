@@ -345,7 +345,7 @@ function Photo({
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p
-      className={`text-[10px] font-bold  tracking-[0.22em] ${
+      className={`text-[14px] font-bold  tracking-[0.22em] ${
         light ? "text-sky-200" : "text-sky-600"
       }`}
     >
@@ -368,7 +368,7 @@ function PrimaryButton({
   return (
     <button
       type="button"
-      className={`group inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[12.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${color}`}
+      className={`group inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${color}`}
     >
       {children}
       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -386,7 +386,7 @@ function GhostButton({
   return (
     <button
       type="button"
-      className={`inline-flex h-11 items-center justify-center rounded-lg border px-5 text-[12.5px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+      className={`inline-flex h-11 items-center justify-center rounded-lg border px-5 text-[15.5px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
         light
           ? "border-white/40 text-white hover:bg-white/10"
           : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:text-sky-700"
@@ -433,22 +433,22 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-4 text-[34px] font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-[44px] lg:text-[52px]">
+            <h1 className="mt-4 text-[44px] font-semibold leading-[1.05] tracking-[-0.045em] text-slate-950 sm:text-[48px] lg:text-[54px]">
               What should your current property do for your future?
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
-            <p className="mt-5 text-[15px] font-semibold text-slate-800">
+            <p className="mt-5 text-[18px] font-semibold text-slate-800">
               Selling is only one possibility.
             </p>
-            <p className="mt-2 max-w-[460px]   leading-[1.7] text-slate-500">
+            <p className="mt-2 max-w-[460px] text-[18px]  leading-[1.7] text-slate-500">
               Your property may provide capital, generate income, preserve a
               future base or create additional value. The right decision
               depends on your property, your plans, your finances, your timing
               and the life you want to build next.
             </p>
-            <p className="mt-3 max-w-[460px]   leading-[1.7] text-slate-500">
+            <p className="mt-3 max-w-[460px] text-[18px]  leading-[1.7] text-slate-500">
               2morrow helps you compare the options before committing to one.
             </p>
           </Reveal>
@@ -459,7 +459,7 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={300}>
-            <p className="mt-4 max-w-[420px] text-[10.5px] leading-[1.6] text-slate-400">
+            <p className="mt-4 max-w-[420px] text-[15.5px] leading-[1.6] text-slate-400">
               You do not need to sell. We begin with the information you have
               and a clear view of what matters most to you.
             </p>
@@ -467,7 +467,7 @@ function Hero() {
               {heroTags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-sky-100 bg-white px-3 py-1 text-[10px] font-semibold text-sky-700 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300"
+                  className="rounded-full border border-sky-100 bg-white px-3 py-1 text-[14px] font-semibold text-sky-700 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300"
                 >
                   {tag}
                 </span>
@@ -483,10 +483,10 @@ function Hero() {
               <Photo src={IMG.hero} alt="Mediterranean house" className="aspect-[6/5.8] w-full" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 rounded-xl bg-white/90 px-4 py-2.5 shadow-lg backdrop-blur">
-                <p className="text-[9px] font-bold tracking-[0.18em] text-sky-600">
+                <p className="text-[16px] font-bold tracking-[0.18em] text-sky-600">
                   2morrow
                 </p>
-                <p className="text-[12px] font-semibold text-slate-900">
+                <p className="text-[15px] font-semibold text-slate-900">
                   Your property, your options
                 </p>
               </div>
@@ -512,11 +512,11 @@ function StartSection() {
             <Heading className="mt-3 text-[30px] md:text-[40px]">
               Your property is more than a value on paper.
             </Heading>
-            <p className="mt-4 text-[13px] leading-[1.7] text-slate-500">
+            <p className="mt-4 text-[16px] leading-[1.7] text-slate-500">
               A home, apartment, investment property or plot of land can play
               several roles in your next chapter.
             </p>
-            <p className="mt-3 text-[13px] leading-[1.7] text-slate-500">
+            <p className="mt-3 text-[16px] leading-[1.7] text-slate-500">
               It may become available capital for a purchase abroad. It may
               provide rental income. It may remain your base. It may offer
               renovation, development or densification potential. In some
@@ -527,13 +527,13 @@ function StartSection() {
 
           <Reveal delay={150}>
             <div className="mt-6 border-l-2 border-sky-600 pl-4">
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[15px] text-slate-500">
                 The first question is therefore not simply:
               </p>
               <p className="mt-1 text-[14px] italic text-slate-400 line-through decoration-slate-300">
                 &lsquo;How much is my property worth?&rsquo;
               </p>
-              <p className="mt-2 text-[11px] text-slate-500">It is:</p>
+              <p className="mt-2 text-[15px] text-slate-500">It is:</p>
               <p className="mt-1 text-[16px] font-semibold leading-snug text-slate-900">
                 &lsquo;What role should this property play in my future?&rsquo;
               </p>
@@ -554,13 +554,13 @@ function StartSection() {
               <article className="group h-full cursor-pointer overflow-hidden rounded-2xl bg-white shadow-[0_12px_30px_rgba(11,29,51,0.09)] ring-1 ring-slate-900/[0.04] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-3 hover:shadow-[0_28px_55px_rgba(11,29,51,0.18)]">
                 <Photo src={card.image} className="h-[110px] w-full lg:h-[130px]" />
                 <div className="px-3.5 pb-5 pt-3">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sky-600 text-[9px] font-bold text-white transition-transform duration-500 group-hover:rotate-[360deg]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sky-600 text-[16px] font-bold text-white transition-transform duration-500 group-hover:rotate-[360deg]">
                     0{i + 1}
                   </span>
-                  <h3 className="mt-2.5 text-[15px] font-semibold tracking-[-0.02em] text-slate-950">
+                  <h3 className="mt-2.5 text-[18px] font-semibold tracking-[-0.02em] text-slate-950">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 text-[10.5px] leading-[1.55] text-slate-500">
+                  <p className="mt-1.5 text-[15.5px] leading-[1.55] text-slate-500">
                     {card.text}
                   </p>
                 </div>
@@ -585,16 +585,16 @@ function PositionSection() {
           <div className="grid overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_rgba(11,29,51,0.08)] lg:grid-cols-[0.9fr_1fr_1fr]">
             <div className="p-7 sm:p-9">
               <Eyebrow>01 — your starting point</Eyebrow>
-              <Heading className="mt-3 text-[28px] md:text-[34px]">
+              <Heading className="mt-3 text-[28px] md:text-[44px]">
                 Understand your current position
               </Heading>
-              <p className="mt-4 text-[12.5px] leading-[1.7] text-slate-500">
+              <p className="mt-4 text-[15.5px] leading-[1.7] text-slate-500">
                 A useful strategy begins with a realistic understanding of
                 where you are today. We look at your property as one part of
                 your wider situation, rather than treating it in isolation.
               </p>
 
-              <div className="mt-5 rounded-xl border border-sky-100 bg-sky-50 p-4 text-[12px] leading-[1.6] text-slate-600">
+              <div className="mt-5 rounded-xl border border-sky-100 bg-sky-50 p-4 text-[15px] leading-[1.6] text-slate-600">
                 You do not need to have made a decision before speaking with
                 us. &lsquo;Not sure yet&rsquo; is a valid place to begin.
               </div>
@@ -603,7 +603,7 @@ function PositionSection() {
                 <PrimaryButton>Start my property review</PrimaryButton>
                 <GhostButton>Talk to 2morrow</GhostButton>
               </div>
-              <p className="mt-4 text-[10px] leading-[1.6] text-slate-400">
+              <p className="mt-4 text-[14px] leading-[1.6] text-slate-400">
                 The review helps identify the questions that require valuation,
                 financial, legal or technical input.
               </p>
@@ -620,14 +620,14 @@ function PositionSection() {
               <div className="mt-4 space-y-4">
                 {considerGroups.map((group, gi) => (
                   <Reveal key={group.title} delay={gi * 90}>
-                    <p className="text-[9px] font-bold tracking-[0.16em] text-sky-600">
+                    <p className="text-[16px] font-bold tracking-[0.16em] text-sky-600">
                       {group.title}
                     </p>
                     <ul className="mt-1.5 space-y-1">
                       {group.items.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-[11.5px] leading-[1.5] text-slate-500"
+                          className="flex items-start gap-2 text-[14px] leading-[1.5] text-slate-500"
                         >
                           <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-sky-400" />
                           {item}
@@ -656,21 +656,21 @@ function OptionCard({ option, index }: { option: Option; index: number }) {
         <Photo src={option.image} className="h-[190px] w-full sm:h-[230px]" />
 
         <div className="flex flex-1 flex-col p-6 sm:p-8">
-          <p className="text-[9px] font-bold tracking-[0.2em] text-sky-600">
+          <p className="text-[16px] font-bold tracking-[0.2em] text-sky-600">
             {option.tag}
           </p>
           <h3 className="mt-2 text-[21px] font-semibold leading-[1.2] tracking-[-0.03em] text-slate-950 sm:text-[24px]">
             {option.title}
           </h3>
-          <p className="mt-3 text-[12.5px] leading-[1.7] text-slate-500">{option.text}</p>
-          <p className="mt-2 text-[12px] leading-[1.7] text-slate-400">{option.note}</p>
+          <p className="mt-3 text-[15.5px] leading-[1.7] text-slate-500">{option.text}</p>
+          <p className="mt-2 text-[15px] leading-[1.7] text-slate-400">{option.note}</p>
 
-          <p className="mt-5 text-[9px] font-bold tracking-[0.18em] text-slate-400">
+          <p className="mt-5 text-[16px] font-bold tracking-[0.18em] text-slate-400">
             Points to review
           </p>
           <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {option.points.map((point) => (
-              <li key={point} className="flex items-start gap-2 text-[11.5px] leading-[1.5] text-slate-600">
+              <li key={point} className="flex items-start gap-2 text-[14px] leading-[1.5] text-slate-600">
                 <Check className="mt-[3px] h-3 w-3 shrink-0 text-sky-500" strokeWidth={3} />
                 {point}
               </li>
@@ -681,7 +681,7 @@ function OptionCard({ option, index }: { option: Option; index: number }) {
             <PrimaryButton>{option.primary}</PrimaryButton>
             {option.secondary ? <GhostButton>{option.secondary}</GhostButton> : null}
           </div>
-          <p className="mt-3 text-[10px] leading-[1.5] text-slate-400">
+          <p className="mt-3 text-[14px] leading-[1.5] text-slate-400">
             Illustrative review only. Final suitability depends on your property
             and the professional advice required.
           </p>
@@ -700,7 +700,7 @@ function OptionsSection() {
           <Heading center className="mt-3 text-[28px] md:text-[38px]">
             Compare the options before choosing a direction
           </Heading>
-          <p className="mt-4 text-[13px] leading-[1.7] text-slate-500">
+          <p className="mt-4 text-[16px] leading-[1.7] text-slate-500">
             The objective is not to push every owner towards a sale. It is to
             understand which option, or combination of options, best supports
             your life project.
@@ -751,7 +751,7 @@ function FinanceSection() {
           <Heading center className="mt-3 text-[28px] md:text-[38px]">
             Finance your next chapter
           </Heading>
-          <p className="mt-4 text-[13px] leading-[1.7] text-slate-500">
+          <p className="mt-4 text-[16px] leading-[1.7] text-slate-500">
             Your current property and your future destination should not be
             treated as two unrelated projects.
           </p>
@@ -764,7 +764,7 @@ function FinanceSection() {
 
           <Reveal from="scale" delay={150} className="flex items-center justify-center">
             <div className="flex flex-row items-center gap-4 lg:flex-col">
-              <span className="max-w-[110px] text-center text-[9px] font-bold tracking-[0.16em] text-sky-600">
+              <span className="max-w-[110px] text-center text-[16px] font-bold tracking-[0.16em] text-sky-600">
                 One coordinated strategy
               </span>
               {flow.map(({ label, icon: Icon }) => (
@@ -772,7 +772,7 @@ function FinanceSection() {
                   <span className="re-pulse flex h-11 w-11 items-center justify-center rounded-full bg-white text-sky-600 shadow-[0_8px_22px_rgba(2,132,199,0.18)] ring-1 ring-sky-100">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="text-[10px] font-semibold text-slate-600">{label}</span>
+                  <span className="text-[14px] font-semibold text-slate-600">{label}</span>
                 </div>
               ))}
             </div>
@@ -791,8 +791,8 @@ function FinanceSection() {
                 className="group flex w-full items-center justify-between gap-4 rounded-2xl bg-white p-5 text-left shadow-[0_8px_26px_rgba(11,29,51,0.06)] ring-1 ring-slate-900/[0.04] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(11,29,51,0.12)]"
               >
                 <span>
-                  <span className="block text-[13px] font-semibold text-slate-900">{item.title}</span>
-                  <span className="mt-1 block text-[11px] text-slate-500">{item.text}</span>
+                  <span className="block text-[16px] font-semibold text-slate-900">{item.title}</span>
+                  <span className="mt-1 block text-[15px] text-slate-500">{item.text}</span>
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-sky-600 transition-transform duration-300 group-hover:translate-x-1.5" />
               </button>
@@ -801,7 +801,7 @@ function FinanceSection() {
         </div>
 
         <Reveal className="mt-8 text-center">
-          <p className="text-[12.5px] text-slate-600">
+          <p className="text-[15.5px] text-slate-600">
             2morrow connects these decisions within one coordinated journey.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -830,7 +830,7 @@ function PanelCard({
       <h3 className="text-center text-[16px] font-semibold tracking-[-0.02em] text-slate-950">
         {title}
       </h3>
-      <p className="mx-auto mt-1.5 max-w-[320px] text-center text-[11.5px] leading-[1.55] text-slate-500">
+      <p className="mx-auto mt-1.5 max-w-[320px] text-center text-[14px] leading-[1.55] text-slate-500">
         {text}
       </p>
       <Photo src={image} className="mt-5 h-[170px] w-full rounded-2xl" />
@@ -838,7 +838,7 @@ function PanelCard({
         {chips.map((chip) => (
           <span
             key={chip}
-            className="rounded-full bg-sky-50 px-3 py-1 text-[10px] font-semibold text-sky-700 transition-colors group-hover:bg-sky-100"
+            className="rounded-full bg-sky-50 px-3 py-1 text-[14px] font-semibold text-sky-700 transition-colors group-hover:bg-sky-100"
           >
             {chip}
           </span>
@@ -875,11 +875,11 @@ function ReturnSection() {
             <Heading className="mt-3 text-[28px] md:text-[38px]">
               Prepare for a possible return to your home country
             </Heading>
-            <p className="mt-4 text-[13px] leading-[1.7] text-slate-500">
+            <p className="mt-4 text-[16px] leading-[1.7] text-slate-500">
               Leaving your home country does not always mean closing the door
               behind you.
             </p>
-            <p className="mt-3 text-[13px] leading-[1.7] text-slate-500">
+            <p className="mt-3 text-[16px] leading-[1.7] text-slate-500">
               Plans change. Family needs evolve. Health, work, finances or
               personal priorities may lead you to reconsider where you want to
               live. A responsible strategy should therefore consider not only
@@ -889,12 +889,12 @@ function ReturnSection() {
           </Reveal>
 
           <Reveal delay={120}>
-            <h3 className="mt-6 text-[15px] font-semibold text-slate-950">
+            <h3 className="mt-6 text-[18px] font-semibold text-slate-950">
               Questions worth asking
             </h3>
             <ul className="mt-3 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
               {returnQuestions.map((q) => (
-                <li key={q} className="flex items-start gap-2 text-[12px] leading-[1.55] text-slate-600">
+                <li key={q} className="flex items-start gap-2 text-[15px] leading-[1.55] text-slate-600">
                   <RotateCcw className="mt-[3px] h-3 w-3 shrink-0 text-sky-500" />
                   {q}
                 </li>
@@ -903,7 +903,7 @@ function ReturnSection() {
           </Reveal>
 
           <Reveal delay={200}>
-            <p className="mt-6 rounded-xl border-l-2 border-sky-600 bg-sky-50 px-4 py-3 text-[12px] font-semibold leading-[1.6] text-slate-700">
+            <p className="mt-6 rounded-xl border-l-2 border-sky-600 bg-sky-50 px-4 py-3 text-[15px] font-semibold leading-[1.6] text-slate-700">
               A return strategy does not mean expecting the project to fail. It
               means protecting your ability to adapt.
             </p>
@@ -953,13 +953,13 @@ function ProcessSection() {
                   inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                 }`}
               >
-                <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 bg-white text-[12px] font-bold text-sky-600 transition-all duration-300 group-hover:bg-sky-600 group-hover:text-white">
+                <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-sky-200 bg-white text-[15px] font-bold text-sky-600 transition-all duration-300 group-hover:bg-sky-600 group-hover:text-white">
                   {step.n}
                 </span>
-                <h3 className="mt-4 text-[13px] font-semibold leading-snug text-slate-950">
+                <h3 className="mt-4 text-[16px] font-semibold leading-snug text-slate-950">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[11px] leading-[1.6] text-slate-500">{step.text}</p>
+                <p className="mt-2 text-[15px] leading-[1.6] text-slate-500">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -967,7 +967,7 @@ function ProcessSection() {
 
         <Reveal className="mt-10 text-center">
           <PrimaryButton>Request my property and asset review</PrimaryButton>
-          <p className="mt-4 text-[11px] text-slate-400">
+          <p className="mt-4 text-[15px] text-slate-400">
             One coordinated process. Relevant expertise. No obligation to
             choose a specific property strategy.
           </p>
@@ -994,7 +994,7 @@ function PrioritiesSection() {
             One property can support
             <br className="hidden md:block" /> different priorities
           </Heading>
-          <p className="mt-3 text-[13px] text-slate-400">
+          <p className="mt-3 text-[16px] text-slate-400">
             The best option depends on what matters most to you.
           </p>
         </Reveal>
@@ -1026,7 +1026,7 @@ function PrioritiesSection() {
                       {item.chips.map((chip) => (
                         <span
                           key={chip}
-                          className={`rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`rounded-md px-2 py-0.5 text-[14px] font-semibold ${
                             selected ? "bg-white text-sky-700" : "bg-slate-100 text-slate-500"
                           }`}
                         >
@@ -1042,7 +1042,7 @@ function PrioritiesSection() {
 
           <Reveal from="right">
             <aside className="sticky top-6 rounded-[22px] bg-white p-6 shadow-[0_20px_55px_rgba(11,29,51,0.1)] ring-1 ring-slate-900/[0.05] sm:p-7">
-              <p className="text-[9px] font-bold tracking-[0.2em] text-sky-600">
+              <p className="text-[16px] font-bold tracking-[0.2em] text-sky-600">
                 Your selected priority
               </p>
 
@@ -1051,7 +1051,7 @@ function PrioritiesSection() {
                 <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-slate-950">
                   {current.label}
                 </h3>
-                <p className="mt-2 text-[12px] leading-[1.6] text-slate-500">
+                <p className="mt-2 text-[15px] leading-[1.6] text-slate-500">
                   Explore how the property could support this priority.
                 </p>
 
@@ -1062,14 +1062,14 @@ function PrioritiesSection() {
                       style={{ animationDelay: `${i * 90}ms` }}
                       className="re-fade rounded-xl border border-slate-100 bg-slate-50/70 p-4 transition-colors hover:border-sky-200 hover:bg-sky-50"
                     >
-                      <p className="text-[13px] font-semibold text-slate-900">{opt.title}</p>
-                      <p className="mt-1 text-[11.5px] leading-[1.6] text-slate-500">{opt.text}</p>
+                      <p className="text-[16px] font-semibold text-slate-900">{opt.title}</p>
+                      <p className="mt-1 text-[14px] leading-[1.6] text-slate-500">{opt.text}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="mt-4 text-[10.5px] leading-[1.6] text-slate-400">
+              <p className="mt-4 text-[15.5px] leading-[1.6] text-slate-400">
                 Compare these routes before committing to one. Illustrative
                 only; suitability depends on your property and the advice
                 required.
@@ -1077,7 +1077,7 @@ function PrioritiesSection() {
               <div className="mt-5">
                 <button
                   type="button"
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 text-[13px] font-semibold text-white shadow-[0_12px_28px_rgba(2,132,199,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-700"
+                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-sky-600 text-[16px] font-semibold text-white shadow-[0_12px_28px_rgba(2,132,199,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-700"
                 >
                   Compare my property scenarios
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
