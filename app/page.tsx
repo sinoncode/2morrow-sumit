@@ -298,20 +298,22 @@ export default function HomePage() {
               with the life you want to create.
             </p>
             <div className="flex flex-wrap gap-4">
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
+                href="/life-project"
               >
                 Discover your 2morrow
-              </motion.button>
-              <motion.button
+              </motion.a>
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 border-2 border-gray-300 text-gray-700 rounded-full font-semibold hover:border-sky-500 hover:text-sky-500 transition-colors"
+                href="/properties"
               >
                 Explore properties
-              </motion.button>
+              </motion.a>
             </div>
           </motion.div>
         </div>
@@ -453,7 +455,7 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="relative overflow-hidden ">
+              <div className="relative overflow-hidden p-5 h-[300px] sm:h-[300px] lg:h-[250px] rounded-2xl ">
                 <p className="text-gray-600 mb-6 text-xl leading-relaxed">
                   2morrow connects property decisions with your life, your assets and your future – in
                   switzerland and internationally.
@@ -462,13 +464,14 @@ export default function HomePage() {
                   Local insight, professional expertise and useful technology, brought together around your
                   project.
                 </p>
-                <motion.button
+                <motion.a
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
+                  href="/life-project"
                 >
                   Discover your 2morrow
-                </motion.button>
+                </motion.a>
                 {/* <div className="absolute inset-0 bg-gradient-to-t from-sky-500/20 to-transparent" /> */}
               </div>
             </motion.div>
@@ -587,13 +590,14 @@ export default function HomePage() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-center mt-12"
           >
-            <motion.button
+            <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
+              href="/real-estate"
             >
               Start your life projects
-            </motion.button>
+            </motion.a>
           </motion.div>
         </div>
       </section>
@@ -642,13 +646,14 @@ export default function HomePage() {
               <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 Because we do more than present properties. We help right property supports the right project.
               </p>
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                href="/properties"
                 className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
               >
                 Explore properties
-              </motion.button>
+              </motion.a>
             </motion.div>
           </div>
         </div>
@@ -675,13 +680,13 @@ export default function HomePage() {
                 greater clarity or professional support may be useful. It is not about passing or failing. It is about
                 moving forward with better preparation, fewer uncertainties and greater confidence.
               </p>
-              <motion.button
+              {/* <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
               >
                 Explore your readiness
-              </motion.button>
+              </motion.button> */}
             </motion.div>
 
             <motion.div
@@ -818,13 +823,14 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 border-2 border-sky-500 text-sky-500 rounded-full font-semibold hover:bg-sky-500 hover:text-white transition-colors"
+                href="/angels"
               >
                 Discover asset & financial strategy
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             <motion.div
@@ -1019,13 +1025,14 @@ export default function HomePage() {
                 </motion.div>
               ))}
 
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="mt-8 px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
+                href="/about"
               >
                 Discover 2morrow
-              </motion.button>
+              </motion.a>
             </motion.div>
           </div>
         </div>
@@ -1056,13 +1063,14 @@ export default function HomePage() {
                 real estate, retirement abroad, relocation, silver economy, property investment, asset strategy, destinations,
                 technology, ai, legal and tax considerations, living internationally and the changing meaning of home.
               </p>
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 bg-sky-500 text-white rounded-full font-semibold hover:bg-sky-600 transition-colors shadow-lg shadow-sky-200"
+                href="/articles"
               >
                 Explore 2morrow insights
-              </motion.button>
+              </motion.a>
             </motion.div>
 
             <motion.div
