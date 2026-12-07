@@ -319,6 +319,11 @@ export default function HomePage() {
         </div>
       </section>
 
+       <LatestProperties limit={3} />
+
+
+        <DestinationSection />
+
       {/* First Your Life Section */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -787,7 +792,7 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section> */}
-      <DestinationSection />
+     
 
       {/* Your Property today Can Help Finance your life Tomorrow */}
       <section className="py-20 bg-white">
@@ -1089,7 +1094,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LatestProperties limit={3} />
+     
 
 
 
