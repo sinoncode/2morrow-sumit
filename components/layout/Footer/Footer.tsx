@@ -534,7 +534,7 @@ export default function Footer() {
           >
             {/* Country flags */}
 
-           <div className="grid w-full max-w-[280px] grid-cols-4 place-items-center gap-x-25 gap-y-0">
+           {/* <div className="grid w-full max-w-[280px] grid-cols-4 place-items-center gap-x-25 gap-y-0">
   {countries.map((country, index) => (
     <CountryBadge
     className={`
@@ -552,7 +552,7 @@ export default function Footer() {
       index={index}
     />
   ))}
-</div>
+</div> */}
 
             {/* Divider */}
 
