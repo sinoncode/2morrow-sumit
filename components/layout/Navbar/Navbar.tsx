@@ -1,10 +1,19 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useId } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Menu, X, ChevronDown, Search, User, Heart, Bell } from 'lucide-react';
+import {
+    Menu,
+    X,
+    ChevronDown,
+    Search,
+    User,
+    UserRound,
+    Settings,
+    LogOut,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { siteConfig } from '@/config/site';
 import { useLockBody } from '@/hooks/use-scroll';
@@ -18,6 +27,7 @@ import LoginModal, {
 } from "@/components/auth/LoginModal";
 
 import { useAuthStore } from "@/stores/auth.store";
+import type { User as AuthUser } from "@/types/auth.types";
 import LogoIcon from '@/public/images/logo/image 140.png';
 import LogoText from '@/public/images/logo/image 141.png';
 
@@ -197,6 +207,177 @@ const Logo = ({ isScrolled }: { isScrolled: boolean }) => (
         </motion.div>
     </Link>
 );
+
+function getUserInitials(name: string) {
+    const initials = name
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase();
+
+    return initials || "U";
+}
+
+function getProfileImage(user: AuthUser | null) {
+    const candidates = [
+        user?.profile_image_url,
+        user?.profile_image,
+        user?.profile_picture_url,
+        user?.profile_picture,
+        user?.profile_photo,
+        user?.avatar_url,
+        user?.avatar,
+        user?.image,
+        user?.picture,
+    ];
+
+    return candidates.find((candidate) => candidate?.trim())?.trim() ?? null;
+}
+
+function ProfileDropdown({
+    user,
+    onLogout,
+}: {
+    user: AuthUser | null;
+    onLogout: () => void;
+}) {
+    const [isOpen, setIsOpen] = useState(false);
+    const [imageUnavailable, setImageUnavailable] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const menuId = useId();
+
+    const displayName = user?.name?.trim() || "Your account";
+    const email = user?.email?.trim() || "";
+    const imageUrl = getProfileImage(user);
+    const showImage = Boolean(imageUrl) && !imageUnavailable;
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const handlePointerDown = (event: PointerEvent) => {
+            if (
+                event.target instanceof Node &&
+                !menuRef.current?.contains(event.target)
+            ) {
+                setIsOpen(false);
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsOpen(false);
+                triggerRef.current?.focus();
+            }
+        };
+
+        document.addEventListener("pointerdown", handlePointerDown);
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.removeEventListener("pointerdown", handlePointerDown);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [isOpen]);
+
+    return (
+        <div ref={menuRef} className="relative">
+            <motion.button
+                ref={triggerRef}
+                type="button"
+                onClick={() => setIsOpen((open) => !open)}
+                whileTap={{ scale: 0.97 }}
+                aria-label={`Open account menu for ${displayName}`}
+                aria-expanded={isOpen}
+                aria-controls={menuId}
+                className="flex items-center gap-2 rounded-full border border-gray-200 bg-white p-1 pr-2.5 text-left shadow-sm transition hover:border-[#2E86C1]/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E86C1] focus-visible:ring-offset-2"
+            >
+                <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#2E86C1] to-[#21618C] text-sm font-bold text-white">
+                    {showImage ? (
+                        <img
+                            src={imageUrl ?? undefined}
+                            alt={`${displayName} profile`}
+                            className="absolute inset-0 h-full w-full object-cover"
+                            onError={() => setImageUnavailable(true)}
+                        />
+                    ) : (
+                        <span aria-hidden="true">{getUserInitials(displayName)}</span>
+                    )}
+                </span>
+                <span className="hidden max-w-32 truncate text-sm font-semibold text-gray-800 xl:block">
+                    {displayName}
+                </span>
+                <ChevronDown
+                    className={`hidden h-4 w-4 text-gray-500 transition-transform duration-200 xl:block ${isOpen ? "rotate-180" : ""}`}
+                />
+            </motion.button>
+
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        id={menuId}
+                        initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        className="absolute right-0 top-[calc(100%+12px)] z-[70] w-72 origin-top-right overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_20px_55px_rgba(15,35,60,0.18)]"
+                    >
+                        <div className="border-b border-gray-100 px-4 py-4">
+                            <p className="truncate text-sm font-semibold text-gray-900">
+                                {displayName}
+                            </p>
+                            {email && (
+                                <p className="mt-0.5 truncate text-xs text-gray-500">
+                                    {email}
+                                </p>
+                            )}
+                        </div>
+
+                        <div className="space-y-1 p-2">
+                            <button
+                                type="button"
+                                disabled
+                                title="Account settings are coming soon"
+                                className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-500 opacity-80"
+                            >
+                                <Settings className="h-[18px] w-[18px] text-gray-400" />
+                                <span className="flex-1">Account settings</span>
+                                <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                                    Soon
+                                </span>
+                            </button>
+                            <button
+                                type="button"
+                                disabled
+                                title="Profile is coming soon"
+                                className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-500 opacity-80"
+                            >
+                                <UserRound className="h-[18px] w-[18px] text-gray-400" />
+                                <span className="flex-1">Profile</span>
+                                <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+                                    Soon
+                                </span>
+                            </button>
+
+                            <div className="my-1 border-t border-gray-100" />
+
+                            <button
+                                type="button"
+                                onClick={onLogout}
+                                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+                            >
+                                <LogOut className="h-[18px] w-[18px]" />
+                                <span>Logout</span>
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
 
 // ============================================
 // DESKTOP NAV ITEM COMPONENT
@@ -390,6 +571,11 @@ export default function Navbar() {
     const register = useAuthStore((state) => state.register);
     const login = useAuthStore((state) => state.login);
     const verifyOtp = useAuthStore((state) => state.verifyOtp);
+    const user = useAuthStore((state) => state.user);
+    const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+    const isAuthInitialized = useAuthStore((state) => state.isInitialized);
+    const logout = useAuthStore((state) => state.logout);
+    const [logoutError, setLogoutError] = useState<string | null>(null);
 
     const closeRegistration = useCallback(() => {
         setIsRegistrationOpen(false);
@@ -436,6 +622,21 @@ export default function Navbar() {
         setIsRegistrationOpen(false);
         setLoginOpen(true);
     }, []);
+
+    const handleLogout = useCallback(async () => {
+        setLogoutError(null);
+
+        try {
+            await logout();
+        } catch (error) {
+            console.error("Unable to complete server logout:", error);
+            setLogoutError(
+                "You are signed out on this device, but we couldn't confirm logout with the server."
+            );
+        } finally {
+            router.replace("/");
+        }
+    }, [logout, router]);
 
     const { scrollY } = useScroll();
     const [isScrolled, setIsScrolled] = useState(false);
@@ -529,43 +730,49 @@ export default function Navbar() {
 
                             {/* Auth Buttons - Desktop */}
                             <div className="hidden lg:flex items-center gap-2.5">
-                                <motion.div
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-                                     <button
-                                        type="button"
-                                        onClick={() => setLoginOpen(true)}
-                                        className={cn(
-                                            'px-8 py-2.5 text-sm font-semibold rounded-full border-2 transition-all duration-200',
-                                            'border-[#2E86C1] text-[#2E86C1] hover:bg-[#2E86C1] hover:text-white'
-                                        )}
-                                    >
-                                        Client login
-                                    </button>
-                                </motion.div>
+                                {isAuthInitialized && (
+                                    isAuthenticated ? (
+                                        <ProfileDropdown user={user} onLogout={handleLogout} />
+                                    ) : (
+                                        <>
+                                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setLoginOpen(true)}
+                                                    className={cn(
+                                                        'px-8 py-2.5 text-sm font-semibold rounded-full border-2 transition-all duration-200',
+                                                        'border-[#2E86C1] text-[#2E86C1] hover:bg-[#2E86C1] hover:text-white'
+                                                    )}
+                                                >
+                                                    Client login
+                                                </button>
+                                            </motion.div>
 
-                                <motion.div
-                                    whileHover={{ scale: 1.02 }}
-                                    whileTap={{ scale: 0.98 }}
-                                >
-
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsRegistrationOpen(true)}
-                                        className={cn(
-                                            'px-8 py-3 text-sm font-semibold rounded-full transition-all duration-200',
-                                            'bg-gradient-to-r from-[#2E86C1] to-[#2874A6] text-white',
-                                            'shadow-md shadow-[#2E86C1]/25 hover:shadow-lg hover:shadow-[#2E86C1]/30',
-                                            'hover:from-[#2874A6] hover:to-[#21618C]'
-                                        )}
-                                    >
-                                        Start your life project
-                                    </button>
-                                </motion.div>
+                                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setIsRegistrationOpen(true)}
+                                                    className={cn(
+                                                        'px-8 py-3 text-sm font-semibold rounded-full transition-all duration-200',
+                                                        'bg-gradient-to-r from-[#2E86C1] to-[#2874A6] text-white',
+                                                        'shadow-md shadow-[#2E86C1]/25 hover:shadow-lg hover:shadow-[#2E86C1]/30',
+                                                        'hover:from-[#2874A6] hover:to-[#21618C]'
+                                                    )}
+                                                >
+                                                    Start your life project
+                                                </button>
+                                            </motion.div>
+                                        </>
+                                    )
+                                )}
                             </div>
 
                             {/* Mobile Menu Toggle */}
+                            {isAuthInitialized && isAuthenticated && (
+                                <div className="lg:hidden">
+                                    <ProfileDropdown user={user} onLogout={handleLogout} />
+                                </div>
+                            )}
                             <motion.button
                                 onClick={toggleMobileMenu}
                                 className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full text-gray-700 hover:bg-gray-100 transition-colors"
@@ -684,29 +891,31 @@ export default function Navbar() {
                             </div>
 
                             {/* Mobile Auth Buttons */}
-                            <div className="p-4 border-t border-gray-100 space-y-3 bg-gray-50/50">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setIsMobileMenuOpen(false);
-                                        setLoginOpen(true);
-                                    }}
-                                    className="flex items-center justify-center gap-2 w-full py-5 text-sm font-semibold text-[#2E86C1] border-2 border-[#2E86C1] rounded-full hover:bg-[#2E86C1] hover:text-white transition-all duration-200"
-                                >
-                                    <User className="w-4 h-4" />
-                                    Login
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setIsMobileMenuOpen(false);
-                                        setIsRegistrationOpen(true);
-                                    }}
-                                    className="flex items-center justify-center gap-2 w-full py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-[#2E86C1] to-[#2874A6] rounded-full shadow-lg shadow-[#2E86C1]/25 hover:shadow-xl transition-all duration-200"
-                                >
-                                    Start your life project
-                                </button>
-                            </div>
+                            {isAuthInitialized && !isAuthenticated && (
+                                <div className="space-y-3 border-t border-gray-100 bg-gray-50/50 p-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsMobileMenuOpen(false);
+                                            setLoginOpen(true);
+                                        }}
+                                        className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#2E86C1] py-5 text-sm font-semibold text-[#2E86C1] transition-all duration-200 hover:bg-[#2E86C1] hover:text-white"
+                                    >
+                                        <User className="h-4 w-4" />
+                                        Login
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsMobileMenuOpen(false);
+                                            setIsRegistrationOpen(true);
+                                        }}
+                                        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2E86C1] to-[#2874A6] py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#2E86C1]/25 transition-all duration-200 hover:shadow-xl"
+                                    >
+                                        Start your life project
+                                    </button>
+                                </div>
+                            )}
                         </motion.div>
                     </>
                 )}
@@ -727,6 +936,22 @@ export default function Navbar() {
                 onSubmit={handleLogin}
                 onRegisterClick={switchToRegistration}
             />
+
+            {logoutError && (
+                <div
+                    role="alert"
+                    className="fixed right-4 top-24 z-[160] flex max-w-sm items-start gap-3 rounded-xl border border-amber-200 bg-white px-4 py-3 text-sm text-gray-700 shadow-xl"
+                >
+                    <span className="flex-1">{logoutError}</span>
+                    <button
+                        type="button"
+                        onClick={() => setLogoutError(null)}
+                        className="font-semibold text-[#2E86C1] hover:text-[#21618C]"
+                    >
+                        Dismiss
+                    </button>
+                </div>
+            )}
         </>
     );
 }

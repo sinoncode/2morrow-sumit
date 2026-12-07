@@ -54,7 +54,7 @@ export const authService = {
   },
 
   logout: async () => {
-    const { data } = await api.post("/auth/logout");
+    const { data } = await api.post("/v1/auth/logout");
 
     return data;
   },

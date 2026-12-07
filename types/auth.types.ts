@@ -3,6 +3,15 @@ export interface User {
   name: string;
   email: string;
   role?: string;
+  avatar?: string | null;
+  avatar_url?: string | null;
+  profile_image?: string | null;
+  profile_image_url?: string | null;
+  profile_picture?: string | null;
+  profile_picture_url?: string | null;
+  profile_photo?: string | null;
+  image?: string | null;
+  picture?: string | null;
 }
 
 export interface LoginPayload {
