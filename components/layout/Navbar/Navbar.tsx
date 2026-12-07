@@ -25,6 +25,7 @@ import RegistrationModal, {
 import LoginModal, {
   type LoginData,
 } from "@/components/auth/LoginModal";
+import ForgotPasswordModal from "@/components/auth/ForgotPasswordModal";
 
 import { useAuthStore } from "@/stores/auth.store";
 import type { User as AuthUser } from "@/types/auth.types";
@@ -336,30 +337,22 @@ function ProfileDropdown({
                         </div>
 
                         <div className="space-y-1 p-2">
-                            <button
-                                type="button"
-                                disabled
-                                title="Account settings are coming soon"
-                                className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-500 opacity-80"
+                            <Link
+                                href="/account"
+                                onClick={() => setIsOpen(false)}
+                                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-700 transition-colors hover:bg-sky-50 hover:text-[#2E86C1]"
                             >
-                                <Settings className="h-[18px] w-[18px] text-gray-400" />
-                                <span className="flex-1">Account settings</span>
-                                <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                                    Soon
-                                </span>
-                            </button>
-                            <button
-                                type="button"
-                                disabled
-                                title="Profile is coming soon"
-                                className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-500 opacity-80"
+                                <Settings className="h-[18px] w-[18px] text-gray-500" />
+                                <span>Account settings</span>
+                            </Link>
+                            <Link
+                                href="/account#profile"
+                                onClick={() => setIsOpen(false)}
+                                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-gray-700 transition-colors hover:bg-sky-50 hover:text-[#2E86C1]"
                             >
-                                <UserRound className="h-[18px] w-[18px] text-gray-400" />
-                                <span className="flex-1">Profile</span>
-                                <span className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                                    Soon
-                                </span>
-                            </button>
+                                <UserRound className="h-[18px] w-[18px] text-gray-500" />
+                                <span>Profile</span>
+                            </Link>
 
                             <div className="my-1 border-t border-gray-100" />
 
@@ -564,6 +557,7 @@ export default function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
     const [loginOpen, setLoginOpen] = useState(false);
+    const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
     const pathname = usePathname();
@@ -594,6 +588,20 @@ export default function Navbar() {
 
     const closeLogin = useCallback(() => {
         setLoginOpen(false);
+    }, []);
+
+    const openForgotPassword = useCallback(() => {
+        setLoginOpen(false);
+        setForgotPasswordOpen(true);
+    }, []);
+
+    const closeForgotPassword = useCallback(() => {
+        setForgotPasswordOpen(false);
+    }, []);
+
+    const returnToLogin = useCallback(() => {
+        setForgotPasswordOpen(false);
+        setLoginOpen(true);
     }, []);
 
     const handleLogin = useCallback(
@@ -935,6 +943,13 @@ export default function Navbar() {
                 onClose={closeLogin}
                 onSubmit={handleLogin}
                 onRegisterClick={switchToRegistration}
+                onForgotPasswordClick={openForgotPassword}
+            />
+
+            <ForgotPasswordModal
+                open={forgotPasswordOpen}
+                onClose={closeForgotPassword}
+                onBackToLogin={returnToLogin}
             />
 
             {logoutError && (

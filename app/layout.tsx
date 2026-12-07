@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar/Navbar';
 import Footer from '@/components/layout/Footer/Footer';
 import { siteConfig } from '@/config/site';
 import AuthProvider from "@/components/auth/AuthProvider";
-
+import { Toaster } from "sonner";
 export const metadata: Metadata = {
   title: {
     default: `${siteConfig.name}`,
@@ -61,6 +61,12 @@ export default function RootLayout({
           <Navbar />
           <main className="min-h-screen pt-16 sm:pt-18 lg:pt-20">
             {children}
+             <Toaster
+          position="top-right"
+          richColors
+          closeButton
+          duration={3500}
+        />
           </main>
           <Footer />
         </AuthProvider>
