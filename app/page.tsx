@@ -1081,7 +1081,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <LatestProperties limit={4} />
+      <LatestProperties limit={3} />
 
 
 
