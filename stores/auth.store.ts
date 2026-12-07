@@ -1,4 +1,8 @@
+import axios from "axios";
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+import { api } from "@/services/api/api";
 import { authService } from "@/services/auth.service";
 import type {
   LoginPayload,
@@ -9,6 +13,7 @@ import type {
 
 interface AuthState {
   user: User | null;
+  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   isInitialized: boolean;
@@ -20,80 +25,136 @@ interface AuthState {
   initialize: () => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  isAuthenticated: false,
-  isLoading: false,
-  isInitialized: false,
+type PersistedAuthState = Pick<
+  AuthState,
+  "user" | "token" | "isAuthenticated"
+>;
 
-  login: async (payload) => {
-    set({ isLoading: true });
+export const useAuthStore = create<AuthState>()(
+  persist<AuthState, [], [], PersistedAuthState>(
+    (set, get) => ({
+      user: null,
+      token: null,
+      isAuthenticated: false,
+      isLoading: false,
+      isInitialized: false,
 
-    try {
-      const response = await authService.login(payload);
+      login: async (payload) => {
+        set({ isLoading: true });
 
-      set({
-        user: response.user,
-        isAuthenticated: true,
-      });
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+        try {
+          const response = await authService.login(payload);
+          const token =
+            response.access_token ?? response.accessToken ?? response.token ?? null;
 
-  register: async (payload) => {
-    set({ isLoading: true });
+          set({
+            user: response.user,
+            token,
+            isAuthenticated: true,
+          });
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
-    try {
-      await authService.register(payload);
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+      register: async (payload) => {
+        set({ isLoading: true });
 
-  verifyOtp: async (payload) => {
-    set({ isLoading: true });
+        try {
+          await authService.register(payload);
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
-    try {
-      const response = await authService.verifyOtp(payload);
+      verifyOtp: async (payload) => {
+        set({ isLoading: true });
 
-      if (response.user) {
-        set({
-          user: response.user,
-          isAuthenticated: true,
-        });
-      }
-    } finally {
-      set({ isLoading: false });
-    }
-  },
+        try {
+          const response = await authService.verifyOtp(payload);
 
-  logout: async () => {
-    try {
-      await authService.logout();
-    } finally {
-      set({
-        user: null,
-        isAuthenticated: false,
-      });
-    }
-  },
+          if (response.user) {
+            const token =
+              response.access_token ??
+              response.accessToken ??
+              response.token ??
+              null;
 
-  initialize: async () => {
-    try {
-      const user = await authService.getProfile();
+            set({
+              user: response.user,
+              token,
+              isAuthenticated: true,
+            });
+          }
+        } finally {
+          set({ isLoading: false });
+        }
+      },
 
-      set({
-        user,
-        isAuthenticated: true,
-      });
-    } catch {
-      set({
-        user: null,
-        isAuthenticated: false,
-      });
-    } finally {
-      set({ isInitialized: true });
-    }
-  },
-}));
+      logout: async () => {
+        set({ isLoading: true });
+
+        try {
+          await authService.logout();
+
+          set({
+            user: null,
+            token: null,
+            isAuthenticated: false,
+          });
+        } finally {
+          set({ isLoading: false });
+        }
+      },
+
+      initialize: async () => {
+        if (get().isInitialized || get().isLoading) return;
+
+        set({ isLoading: true });
+
+        try {
+          const user = await authService.getProfile();
+
+          set({
+            user,
+            isAuthenticated: true,
+          });
+        } catch (error: unknown) {
+          if (axios.isAxiosError(error) && error.response?.status === 401) {
+            set({
+              user: null,
+              token: null,
+              isAuthenticated: false,
+            });
+          } else {
+            console.error("Unable to restore the authentication session:", error);
+          }
+        } finally {
+          set({
+            isInitialized: true,
+            isLoading: false,
+          });
+        }
+      },
+    }),
+    {
+      name: "2morrow-auth",
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        user: state.user,
+        token: state.token,
+        isAuthenticated: state.isAuthenticated,
+      }),
+    },
+  ),
+);
+
+api.interceptors.request.use((config) => {
+  const token = useAuthStore.getState().token;
+
+  if (token) {
+    config.headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  return config;
+});

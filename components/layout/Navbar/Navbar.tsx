@@ -636,13 +636,12 @@ export default function Navbar() {
 
         try {
             await logout();
+            router.replace("/");
         } catch (error) {
             console.error("Unable to complete server logout:", error);
             setLogoutError(
-                "You are signed out on this device, but we couldn't confirm logout with the server."
+                "Unable to log out. Please try again."
             );
-        } finally {
-            router.replace("/");
         }
     }, [logout, router]);
 

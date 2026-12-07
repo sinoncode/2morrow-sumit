@@ -35,9 +35,15 @@ export interface OtpVerificationPayload {
 export interface RegistrationResponse {
   user?: User;
   message?: string;
+  token?: string;
+  access_token?: string;
+  accessToken?: string;
 }
 
 export interface AuthResponse {
   user: User;
   message?: string;
+  token?: string;
+  access_token?: string;
+  accessToken?: string;
 }
