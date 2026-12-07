@@ -81,7 +81,7 @@ const footerColumns: FooterColumn[] = [
   {
     title: "2morrow",
     links: [
-      { label: "About", href: "/about" },
+      { label: "About us", href: "/about" },
       { label: "Our vision", href: "/vision" },
       { label: "Swiss dna", href: "/swiss-dna" },
       { label: "Team", href: "/team" },

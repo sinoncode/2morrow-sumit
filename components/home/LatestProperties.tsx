@@ -64,10 +64,10 @@ export default function LatestProperties({ limit = 4 }: LatestPropertiesProps) {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="mb-10 text-center sm:mb-12"
         >
-          <h2 id="latest-properties-heading" className="mb-4 text-3xl font-bold text-gray-900 sm:text-4xl">
+          <h2 id="latest-properties-heading" className="mb-4 text-6xl font-bold text-gray-900">
             Latest <span className="text-sky-500">properties</span>
           </h2>
-          <p className="text-gray-600">
+          <p className="text-gray-600 text-lg">
             Explore properties currently listed with 2morrow.
           </p>
         </motion.div>

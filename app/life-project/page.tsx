@@ -21,6 +21,7 @@ import IncomeImage from "@/public/images/life-project/card/income.png";
 import SecurityImage from "@/public/images/life-project/card/security.png";
 import PotentialImage from "@/public/images/life-project/card/potential.png";
 import FlexibilityImage from "@/public/images/life-project/card/flexobility.png";
+import LatestProperties from "@/components/home/LatestProperties";
 
 /* -------------------------------------------------------------------------- */
 /* Fonts                                                                      */
@@ -427,6 +428,9 @@ export default function PropertyRolePage() {
 
         </div>
       </section>
+
+<LatestProperties limit={4} />
+
     </main>
   );
 }

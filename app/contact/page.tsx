@@ -323,7 +323,7 @@ function SectionTitle({
   return (
     <div className="text-center">
       <h2
-        className={`text-[24px] font-bold tracking-[-0.03em] text-slate-900 sm:text-[28px] ${className}`}
+        className={`text-[34px] font-bold tracking-[-0.03em] text-slate-900 sm:text-[34px] ${className}`}
       >
         {children}
       </h2>
@@ -356,17 +356,17 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#06294f]/50 to-transparent" />
 
         <div className="mx-auto  max-w-7xl px-5 pb-16 pt-20 sm:px-8 md:pb-24 md:pt-28">
-          <p className="ct-rise text-[9.5px] font-bold tracking-[0.22em] text-sky-200" style={{ animationDelay: "0ms" }}>
+          <p className="ct-rise text-[15.5px] font-bold tracking-[0.22em] text-sky-200" style={{ animationDelay: "0ms" }}>
             Contact 2morrow
           </p>
           <h1
-            className="ct-rise mt-4 max-w-[480px] text-[38px] font-bold leading-[1.05] tracking-[-0.045em] text-white sm:text-[48px] md:text-[54px]"
+            className="ct-rise mt-4 max-w-[480px] text-[42px] font-bold leading-[1.05] tracking-[-0.045em] text-white sm:text-[52px] md:text-[60px]"
             style={{ animationDelay: "120ms" }}
           >
             The right conversation starts here.
           </h1>
           <p
-            className="ct-rise mt-5 max-w-[500px]   leading-[1.65] text-sky-100/90"
+            className="ct-rise mt-5 max-w-[500px] text-lg leading-[1.65] text-sky-100/90"
             style={{ animationDelay: "240ms" }}
           >
             Tell us where you are today, where you may want to go and what you
@@ -378,14 +378,14 @@ function Hero() {
             <button
               type="button"
               onClick={scrollToForm}
-              className="inline-flex h-11 items-center justify-center rounded-full bg-sky-500 px-6 text-[12.5px] font-semibold text-white  transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-400"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-sky-500 px-6 text-[16.5px] font-semibold text-white  transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-400"
             >
               Tell us about your project
             </button>
             <button
               type="button"
               onClick={scrollToForm}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/70 px-6 text-[12.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#06294f]"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-white/70 px-6 text-[16.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#06294f]"
             >
               Book a first conversation
             </button>
@@ -401,11 +401,11 @@ function Hero() {
               <li key={title} className="flex flex-1 items-center md:justify-center">
                 <Reveal delay={i * 120} className="flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-6 w-6" />
                   </span>
                   <span>
-                    <span className="block text-[11.5px] font-semibold text-slate-800">{title}</span>
-                    <span className="block text-[10px] text-slate-400">{text}</span>
+                    <span className="block text-[15.5px] font-semibold text-slate-800">{title}</span>
+                    <span className="block text-[14px] text-slate-400">{text}</span>
                   </span>
                 </Reveal>
                 {i < processStrip.length - 1 ? (
@@ -450,10 +450,10 @@ function TileCard({
           selected ? "bg-sky-600 text-white" : "bg-sky-50 text-slate-700"
         }`}
       >
-        <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
+        <Icon className="h-[30px] w-[30px]" strokeWidth={1.6} />
       </span>
-      <span className="mt-3 text-[11.5px] font-semibold leading-snug text-slate-900">{title}</span>
-      <span className="mt-1.5 text-[10px] leading-[1.5] text-slate-400">{text}</span>
+      <span className="mt-3 text-[15.5px] font-semibold leading-snug text-slate-900">{title}</span>
+      <span className="mt-1.5 text-[14px] leading-[1.5] text-slate-400">{text}</span>
     </Tag>
   );
 }
@@ -531,9 +531,9 @@ const emptyForm: FormState = {
   consent: false,
 };
 
-const labelCls = "block text-[10px] font-semibold text-slate-600";
+const labelCls = "block text-[15px] font-semibold text-slate-600";
 const fieldCls =
-  "mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-[11.5px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-100";
+  "mt-1.5 h-10 w-full rounded-md border border-slate-200 bg-white px-3 text-[15.5px] text-slate-800 outline-none transition-all duration-200 placeholder:text-slate-300 hover:border-slate-300 focus:border-sky-500 focus:ring-4 focus:ring-sky-100";
 
 function SelectField({
   label,
@@ -654,7 +654,7 @@ function FormSection({
         {/* Left */}
         <div>
           <Reveal>
-            <h2 className="text-[26px] font-bold leading-[1.1] tracking-[-0.035em] text-slate-900 sm:text-[30px]">
+            <h2 className="text-[44px] font-bold leading-[1.1] tracking-[-0.035em] text-slate-900 sm:text-[44px]">
               Tell us a little about your project
             </h2>
             <span className="mt-3 block h-[2px] w-9 rounded-full bg-emerald-400" />
@@ -664,14 +664,14 @@ function FormSection({
             {formSteps.map((step, i) => (
               <Reveal key={step.title} delay={100 + i * 110}>
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[15.5px] font-bold text-white">
                     {i + 1}
                   </span>
                   <span>
-                    <span className="block text-[10px] font-bold tracking-[0.06em] text-slate-800">
+                    <span className="block text-[15.5px] font-bold tracking-[0.06em] text-slate-800">
                       {step.title}
                     </span>
-                    <span className="mt-0.5 block text-[10.5px] leading-[1.55] text-slate-500">
+                    <span className="mt-0.5 block text-[14px] leading-[1.55] text-slate-500">
                       {step.text}
                     </span>
                   </span>
@@ -682,10 +682,10 @@ function FormSection({
 
           <Reveal delay={450}>
             <div className="mt-7 flex gap-3 border-t border-sky-100 pt-6">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+              <ShieldCheck className="mt-0.5 h-8 w-8 shrink-0 text-sky-600" />
               <span>
-                <span className="block text-[11px] font-semibold text-slate-800">Your privacy matters</span>
-                <span className="mt-0.5 block text-[10.5px] leading-[1.55] text-slate-500">
+                <span className="block text-[15.5px] font-semibold text-slate-800">Your privacy matters</span>
+                <span className="mt-0.5 block text-[15.5px] leading-[1.55] text-slate-500">
                   Your information is only used to handle your request and
                   will never be shared with third parties.
                 </span>
@@ -768,7 +768,7 @@ function FormSection({
                       onChange={(e) => set("consent", e.target.checked)}
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer rounded border-slate-300 accent-sky-600"
                     />
-                    <span>
+                    <span className="text-[13.5px] leading-[1.5] text-slate-600">
                       I agree to the processing of my personal data as described
                       in the{" "}
                       <a href="#" className="font-semibold text-sky-600 underline-offset-2 hover:underline">
@@ -801,7 +801,7 @@ function FormSection({
                   )}
                 </button>
 
-                <p className="flex items-center justify-center gap-1.5 text-[9.5px] text-slate-400">
+                <p className="flex items-center justify-center gap-1.5 text-[14.5px] text-slate-400">
                   <Lock className="h-3 w-3" />
                   Your request will be securely recorded and routed to the
                   right 2morrow specialist.
@@ -824,14 +824,14 @@ function ExpertiseSection() {
     <section className="bg-white py-14 md:py-20">
       <div className="mx-auto  max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-[9.5px] font-bold tracking-[0.22em] text-slate-400">
+          <p className="text-[12.5px] font-bold tracking-[0.22em] text-slate-400">
             Our expertise
           </p>
-          <h2 className="mt-3 text-[26px] font-bold leading-[1.15] tracking-[-0.035em] text-slate-900 sm:text-[32px]">
+          <h2 className="mt-3 text-[34px] font-bold leading-[1.15] tracking-[-0.035em] text-slate-900 sm:text-[44px]">
             Whatever your real estate or life project abroad, we&rsquo;re here
             to guide you.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[12.5px] leading-[1.7] text-slate-400">
+          <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-[1.7] text-slate-400">
             From finding the right property to planning your move, our team
             supports you at every step, with local knowledge and an
             international perspective.
@@ -871,17 +871,17 @@ function NextSection() {
 
         <div>
           <Reveal>
-            <p className="text-[9px] font-bold tracking-[0.22em] text-slate-400">
+            <p className="text-[12.5px] font-bold tracking-[0.22em] text-slate-400">
               What happens next?
             </p>
             <h2
-              className="mt-3 text-[34px] font-semibold leading-[1.05] tracking-[-0.01em] text-slate-900 sm:text-[40px]"
+              className="mt-3 text-[38px] font-semibold leading-[1.05] tracking-[-0.01em] text-slate-900 sm:text-[44px]"
               style={{ fontFamily: "Georgia, serif" }}
             >
               International expertise.
               <br />A personal approach.
             </h2>
-            <p className="mt-4 max-w-[460px] text-[12.5px] leading-[1.7] text-slate-500">
+            <p className="mt-4 max-w-[460px] text-[15.5px] leading-[1.7] text-slate-500">
               We take the time to understand your goals and connect you with
               the right 2morrow specialist, combining local knowledge with a
               truly international perspective.
@@ -892,12 +892,12 @@ function NextSection() {
             {nextSteps.map((step, i) => (
               <Reveal key={step.title} delay={100 + i * 110}>
                 <li className="group flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[10px] font-bold text-white transition-transform duration-500 group-hover:scale-125">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[13px] font-bold text-white transition-transform duration-500 group-hover:scale-125">
                     {i + 1}
                   </span>
                   <span>
-                    <span className="block text-[11.5px] font-bold text-slate-800">{step.title}</span>
-                    <span className="block text-[10.5px] text-slate-500">{step.text}</span>
+                    <span className="block text-[15.5px] font-bold text-slate-800">{step.title}</span>
+                    <span className="block text-[12.5px] text-slate-500">{step.text}</span>
                   </span>
                 </li>
               </Reveal>
@@ -908,10 +908,10 @@ function NextSection() {
             {trust.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={300 + i * 100}>
                 <div className="flex gap-2.5">
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" strokeWidth={1.6} />
+                  <Icon className="mt-0.5 h-6 w-6 shrink-0 text-sky-600" strokeWidth={1.6} />
                   <span>
-                    <span className="block text-[10.5px] font-bold text-slate-800">{title}</span>
-                    <span className="mt-0.5 block text-[9.5px] leading-[1.5] text-slate-400">{text}</span>
+                    <span className="block text-[12.5px] font-bold text-slate-800">{title}</span>
+                    <span className="mt-0.5 block text-[10.5px] leading-[1.5] text-slate-400">{text}</span>
                   </span>
                 </div>
               </Reveal>
@@ -941,11 +941,11 @@ function DirectSection() {
               <article className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-sky-200 hover:shadow-[0_22px_44px_rgba(11,29,51,0.12)]">
                 <div className="flex items-center gap-2">
                   <span className={`flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-[360deg] ${tint}`}>
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <span className="text-[10.5px] font-bold text-sky-700">{title}</span>
+                  <span className="text-[16.5px] font-bold text-sky-700">{title}</span>
                 </div>
-                <p className="mt-3 text-[10.5px] leading-[1.55] text-slate-500">{text}</p>
+                <p className="mt-3 text-[12.5px] leading-[1.55] text-slate-500">{text}</p>
                 <a
                   href={href}
                   onClick={(e) => {
@@ -954,7 +954,7 @@ function DirectSection() {
                       scrollToForm();
                     }
                   }}
-                  className="mt-auto flex h-8 items-center justify-center gap-1.5 rounded-md border border-sky-600 text-[10.5px] font-semibold text-sky-700 transition-all duration-300 hover:bg-sky-600 hover:text-white"
+                  className="mt-auto flex h-8 items-center justify-center gap-1.5 rounded-md border border-sky-600 text-[13.5px] font-semibold text-sky-700 transition-all duration-300 hover:bg-sky-600 hover:text-white"
                 >
                   {cta}
                   <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
@@ -982,11 +982,11 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         aria-expanded={open}
         className="group flex w-full items-center justify-between gap-4 py-4 text-left"
       >
-        <span className={`text-[11.5px] font-semibold transition-colors ${open ? "text-sky-700" : "text-slate-800 group-hover:text-sky-700"}`}>
+        <span className={`text-[18.5px] font-semibold transition-colors ${open ? "text-sky-700" : "text-slate-800 group-hover:text-sky-700"}`}>
           {q}
         </span>
         <Plus
-          className={`h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-300 ${open ? "rotate-[135deg] text-sky-600" : ""}`}
+          className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 ${open ? "rotate-[135deg] text-sky-600" : ""}`}
         />
       </button>
       {/* grid-rows trick animates height without measuring */}
@@ -996,7 +996,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pb-4 pr-8 text-[11.5px] leading-[1.7] text-slate-500">{a}</p>
+          <p className="pb-4 pr-8 text-[15.5px] leading-[1.7] text-slate-500">{a}</p>
         </div>
       </div>
     </div>
@@ -1008,7 +1008,7 @@ function FaqSection() {
     <section className="bg-white pb-14 md:pb-20">
       <div className="mx-auto  max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <h2 className="text-[22px] font-bold tracking-[-0.03em] text-sky-600 sm:text-[24px]">
+          <h2 className="text-[34px] font-bold tracking-[-0.03em] text-sky-600 sm:text-[34px]">
             Frequently asked questions
           </h2>
         </Reveal>
@@ -1050,11 +1050,11 @@ function FinalCTA() {
       {/* Content */}
       <div className="relative mx-auto flex min-h-[420px] max-w-7xl items-center px-5 py-20 sm:min-h-[480px] sm:px-8 md:min-h-[520px] md:py-28">
         <Reveal>
-          <p className="text-[9.5px] font-bold tracking-[0.22em] text-sky-300">
+          <p className="text-[15.5px] font-bold tracking-[0.22em] text-sky-300">
             Ready to take the next step?
           </p>
 
-          <h2 className="mt-4 max-w-xl text-[32px] font-bold leading-[1.1] tracking-[-0.04em] text-white sm:text-[42px]">
+          <h2 className="mt-4 max-w-xl text-[38px] font-bold leading-[1.1] tracking-[-0.04em] text-white sm:text-[44px]">
             Let&rsquo;s talk about your project.
           </h2>
 

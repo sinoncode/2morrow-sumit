@@ -42,7 +42,7 @@
 
   color: #64748b;
 
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
 
   cursor: pointer;
@@ -63,6 +63,13 @@
   color: #ffffff;
 
   box-shadow: 0 5px 18px rgba(39, 128, 195, 0.2);
+}
+
+.destination-tab--active:hover {
+  border-color: #2780c3;
+  background: #2780c3;
+
+  color: #ffffff;
 }
 
 /* =========================================
@@ -213,7 +220,7 @@
 
   width: 100%;
 
-  font-size: clamp(2.5rem, 8.5vw, 6.2rem);
+  font-size: clamp(3.5rem, 8.5vw, 9.2rem);
   font-weight: 850;
 
   line-height: 0.95;
@@ -222,7 +229,7 @@
   text-transform: uppercase;
 
   background: linear-gradient(
-    110deg,
+    180deg,
     #2780c3 5%,
     #43a8db 45%,
     #6ce2c8 100%

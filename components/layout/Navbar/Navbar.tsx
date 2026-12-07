@@ -63,7 +63,7 @@ const navItems: NavItem[] = [
     { label: 'Real Estate', href: '/real-estate' },
     { label: 'Angels', href: '/angels' },
     { label: 'Articles', href: '/articles' },
-    { label: 'About', href: '/about' },
+    { label: 'About us', href: '/about' },
 ];
 
 // ============================================

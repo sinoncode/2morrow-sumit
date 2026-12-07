@@ -289,11 +289,11 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="max-w-2xl"
           >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+            <h1 className="text-6xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
               Your next property your
               <span className="text-sky-500"> next chapter.</span>
             </h1>
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
               Buying, selling or moving abroad? Connect your property decisions
               with the life you want to create.
             </p>
@@ -327,14 +327,14 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="mb-16 text-center"
           >
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 sm:text-4xl">
+            <h2 className="mb-4 text-3xl font-bold text-gray-900 sm:text-6xl">
               First, your life{" "}
               <span className="text-sky-500">
                 then, the right property.
               </span>
             </h2>
 
-            <p className="text-gray-600">
+            <p className="text-xl text-gray-600">
               Your priorities guide every next step.
             </p>
           </motion.div>
@@ -388,15 +388,15 @@ export default function HomePage() {
                     />
                   </div>
 
-                  <span className="mb-1 text-sm font-semibold text-sky-500">
+                  <span className="mb-1 text-2xl font-semibold text-sky-500">
                     {item.num}
                   </span>
 
-                  <h3 className="mb-2 font-bold text-gray-900">
+                  <h3 className="mb-2 text-xl font-bold text-gray-900">
                     {item.label}
                   </h3>
 
-                  <p className="text-sm text-gray-600">
+                  <p className="text-lg text-gray-600">
                     {item.desc}
                   </p>
                 </motion.div>
@@ -435,12 +435,12 @@ export default function HomePage() {
               <span className="text-[#21FA90] font-semibold text-sm tracking-wider">
                 About 2morrow
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-4 mb-6">
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mt-4 mb-6">
                 More than real estate
                 <br />
                 <span className="text-sky-500">a project for your next life</span>
               </h2>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-xl leading-relaxed">
                 Born in switzerland. Built for the world.
               </p>
 
@@ -454,11 +454,11 @@ export default function HomePage() {
               className="relative"
             >
               <div className="relative overflow-hidden ">
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="text-gray-600 mb-6 text-xl leading-relaxed">
                   2morrow connects property decisions with your life, your assets and your future – in
                   switzerland and internationally.
                 </p>
-                <p className="text-gray-600 mb-8 leading-relaxed">
+                <p className="text-gray-600 mb-8 text-xl leading-relaxed">
                   Local insight, professional expertise and useful technology, brought together around your
                   project.
                 </p>
@@ -486,10 +486,10 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-4">
               The 2morrow journey
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
+            <p className="text-gray-600 max-w-2xl text-xl mx-auto">
               One person. One strategy. One connected journey.
               <br />
               Your situation may be complex. Your journey should not be.
@@ -561,18 +561,18 @@ export default function HomePage() {
                       delay: idx * 0.2,
                       ease: "easeInOut",
                     }}
-                    className="mb-2 text-lg font-bold text-sky-500"
+                    className="mb-2 text-2xl font-bold text-sky-500"
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </motion.span>
 
                   {/* Title */}
-                  <h3 className="mb-2 font-bold text-gray-900">
+                  <h3 className="mb-2 text-xl font-bold text-gray-900">
                     {step.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="max-w-[200px] text-sm text-gray-600">
+                  <p className="max-w-[200px] text-lg text-gray-600">
                     {step.desc}
                   </p>
                 </motion.div>
@@ -625,21 +625,21 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-6">
                 Real estate remains at the <span className="text-sky-500">heart of 2morrow</span>
               </h2>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 Every life project eventually meets a real property decision.
               </p>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 Whether you are buying, selling, investing or optimising an existing asset, 2morrow provides the market
                 knowledge, local expertise and professional coordination needed to move forward with confidence.
               </p>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 We carefully connect each client with solutions that reflect their objectives, financial situation and
                 desired way of life — in switzerland or internationally.
               </p>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 Because we do more than present properties. We help right property supports the right project.
               </p>
               <motion.button
@@ -664,13 +664,13 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-6">
                 How ready is your <span className="text-sky-500">life project?</span>
               </h2>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 A successful property decision depends on more than finding the right home.
               </p>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 The 2morrow life transition readiness approach helps you understand whether the life project is where
                 greater clarity or professional support may be useful. It is not about passing or failing. It is about
                 moving forward with better preparation, fewer uncertainties and greater confidence.
@@ -703,14 +703,14 @@ export default function HomePage() {
                   </div>
                   <div className="flex items-start justify-between mb-4 mt-2">
                     <div>
-                      <span className="text-xs my-3 text-gray-500 tracking-wider">{card.category}</span>
-                      <h3 className="font-bold text-gray-900 mt-1">{card.title}</h3>
+                      <span className="text-sm font-bold my-3 text-gray-500 tracking-wider">{card.category}</span>
+                      <h3 className="font-bold text-xl text-gray-900 mt-1">{card.title}</h3>
                     </div>
 
                   </div>
-                  <p className="text-sm text-gray-600">{card.desc}</p>
+                  <p className="text-lg text-gray-600">{card.desc}</p>
                   <div className="flex items-center justify-end mt-4 text-sky-500 font-semibold text-sm">
-                    <ArrowRight className="w-5 h-5 text-sky-500 mt-a" />
+                    <ArrowRight className="w-8 h-8 text-sky-500 mt-a" />
                   </div>
                 </motion.div>
               ))}
@@ -729,7 +729,7 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Your destination map</h2>
+            <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-4">Your destination map</h2>
             <p className="text-gray-600 max-w-2xl mx-auto">
               Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has
               been the industry&apos;s standard dummy text ever since 1966, when designers
@@ -766,7 +766,7 @@ export default function HomePage() {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent" />
               <div className="absolute left-8 top-1/2 transform -translate-y-1/2">
-                <h3 className="text-4xl sm:text-5xl font-bold text-sky-500/80 mb-4">
+                <h3 className="text-6xl sm:text-5xl font-bold text-sky-500/80 mb-4">
                   {activeDestination}
                 </h3>
                 <motion.button
@@ -794,10 +794,10 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-6">
                 Your property today can help <span className="text-sky-500">finance your life tomorrow</span>
               </h2>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 Before deciding what to buy next, consider what you already own. Selling, renting,
                 keeping or improving your property can support different goals. 2morrow helps
                 connect these choices with your timing, resources and future plans.
@@ -897,7 +897,7 @@ export default function HomePage() {
       <h2
         className="
           mb-5
-          text-4xl
+          text-6xl
           font-bold
           tracking-tight
           text-white
@@ -913,7 +913,7 @@ export default function HomePage() {
       <p
         className="
           max-w-[850px]
-          text-[15px]
+          text-[18px]
           font-normal
           leading-[1.8]
           text-white/95
@@ -975,14 +975,14 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Swiss dna</h2>
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mb-6">Swiss dna</h2>
               <p className="text-gray-600 mb-4 leading-relaxed">
                 Swiss by origin. International by nature.
               </p>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 2morrow was born in switzerland, and this naturally shapes the way we work.
               </p>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 Our swiss dna is not a slogan. It is reflected in the standards we set for ourselves and in
                 the way we want to build relationships with our clients, partners and communities.
               </p>
@@ -1013,8 +1013,8 @@ export default function HomePage() {
                     <item.icon className="w-6 h-6 text-sky-500" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 mb-1">{item.title}</h3>
-                    <p className="text-sm text-gray-600">{item.desc}</p>
+                    <h3 className="font-bold text-gray-900 mb-1 text-xl">{item.title}</h3>
+                    <p className="text-lg text-gray-600">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -1041,17 +1041,17 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="text-sky-500 font-semibold text-sm tracking-wider">
+              <span className="text-sky-500 font-semibold text-lg tracking-wider">
                 Insights
               </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-4 mb-6">
+              <h2 className="text-3xl sm:text-6xl font-bold text-gray-900 mt-4 mb-6">
                 Knowledge before decisions.
               </h2>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 text-lg leading-relaxed">
                 Changing country, buying internationally or reorganising property assets creates questions long before it
                 creates a transaction.
               </p>
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-gray-600 mb-8 text-lg leading-relaxed">
                 The 2morrow insights platform should become a trusted source of practical intelligence around international
                 real estate, retirement abroad, relocation, silver economy, property investment, asset strategy, destinations,
                 technology, ai, legal and tax considerations, living internationally and the changing meaning of home.

@@ -33,11 +33,11 @@ export default function DestinationSection() {
             Explore your next destination
           </span>
 
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#142e4f]">
+          <h2 className="mt-3 text-4xl sm:text-6xl font-bold text-[#142e4f]">
             Your destination map
           </h2>
 
-          <p className="text-gray-500 max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-gray-500 max-w-2xl mx-auto text-lg mt-4 leading-relaxed">
             Explore the places where your next chapter could begin.
             Discover each destination and get practical local insight
             to help you make a confident decision.
