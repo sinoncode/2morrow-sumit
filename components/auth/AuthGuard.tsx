@@ -21,7 +21,7 @@ export default function AuthGuard({
 
   useEffect(() => {
     if (isInitialized && !isAuthenticated) {
-      router.replace("/login");
+      router.replace("/");
     }
   }, [isInitialized, isAuthenticated, router]);
 

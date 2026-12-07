@@ -29,6 +29,7 @@ import { toast } from "sonner";
 import { authService } from "@/services/auth.service";
 import { api } from "@/services/api/api";
 import { useAuthStore } from "@/stores/auth.store";
+import AuthGuard from "@/components/auth/AuthGuard";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -190,7 +191,7 @@ const sidebarItems: {
 /* Main Page                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export default function AccountPage() {
+function AccountPageContent() {
   const router = useRouter();
   const logout = useAuthStore((state) => state.logout);
 
@@ -1071,5 +1072,13 @@ export default function AccountPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <AuthGuard>
+      <AccountPageContent />
+    </AuthGuard>
   );
 }
