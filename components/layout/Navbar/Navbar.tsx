@@ -56,8 +56,8 @@ interface NavDropdownItem {
 // ============================================
 
 const navItems: NavItem[] = [
+    { label: 'Properties', href: '/properties' },
     { label: 'Your life project', href: '/life-project' },
-    // { label: 'Buy', href: '/buy' },
     // { label: 'Sell', href: '/sell' },
     {
         label: 'Destinations',
