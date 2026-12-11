@@ -13,7 +13,7 @@
 
   border-radius: 22px;
 
-  background: #101c2b;
+  background: #f3f5f6;
 
   box-shadow:
     0 20px 55px rgba(10, 35, 60, 0.16),
@@ -26,27 +26,6 @@
 
   width: 100%;
   height: 100%;
-}
-
-/* Dark overlay for readable content */
-
-.destination-map::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(3, 14, 27, 0.7) 0%,
-      transparent 27%,
-      transparent 68%,
-      rgba(3, 14, 27, 0.38) 100%
-    );
 }
 
 /* =========================================
@@ -65,14 +44,16 @@
   justify-content: center;
   gap: 14px;
 
-  background: #101c2b;
+  background: rgba(255, 255, 255, 0.94);
 
-  color: #ffffff;
+  color: #263b52;
   font-size: 13px;
 }
 
 .destination-map__error {
-  color: #ffb7b7;
+  padding: 24px;
+  color: #9f3434;
+  text-align: center;
 }
 
 /* =========================================
@@ -185,11 +166,11 @@
 
   padding: 6px;
 
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(20, 46, 79, 0.12);
   border-radius: 12px;
 
-  background: rgba(7, 23, 39, 0.78);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 12px rgba(20, 46, 79, 0.12);
 }
 
 .destination-map__controls button {
@@ -205,7 +186,7 @@
 
   background: transparent;
 
-  color: #ffffff;
+  color: #28435d;
 
   cursor: pointer;
 
@@ -215,15 +196,15 @@
 }
 
 .destination-map__controls button:hover {
-  color: #0ed2a5;
-  background: rgba(255, 255, 255, 0.12);
+  color: #2780c3;
+  background: #edf5fa;
 }
 
 .destination-map__control-divider {
   height: 1px;
   margin: 2px 4px;
 
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(20, 46, 79, 0.12);
 }
 
 /* =========================================
@@ -243,13 +224,13 @@
 
   padding: 9px 15px;
 
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(20, 46, 79, 0.12);
   border-radius: 30px;
 
-  background: rgba(7, 23, 39, 0.78);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 12px rgba(20, 46, 79, 0.12);
 
-  color: #ffffff;
+  color: #28435d;
 
   font-size: 11px;
 
@@ -269,36 +250,6 @@
   visibility: visible;
 
   transform: translate(-50%, 0);
-}
-
-/* =========================================
-   MAPBOX CONTROL OVERRIDES
-========================================= */
-
-.destination-map .mapboxgl-ctrl-group {
-  overflow: hidden;
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 9px;
-
-  background: rgba(7, 23, 39, 0.8);
-}
-
-.destination-map .mapboxgl-ctrl-group button {
-  background-color: transparent;
-}
-
-.destination-map .mapboxgl-ctrl-group button span {
-  filter: invert(1);
-}
-
-.destination-map .mapboxgl-ctrl-attrib {
-  color: #ffffff;
-  background: rgba(7, 23, 39, 0.65);
-}
-
-.destination-map .mapboxgl-ctrl-attrib a {
-  color: #ffffff;
 }
 
 /* =========================================

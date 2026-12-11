@@ -785,31 +785,40 @@ export default function PropertyListingPage() {
           </motion.div>
         )}
 
-        {/* Content Grid */}
-        <div className="">
-          {/* Map View - Left Side */}
+        {/* Map and properties sit side by side on desktop and stack on small screens. */}
+        <div
+          className={
+            viewMode === "map"
+              ? "grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
+              : "block"
+          }
+        >
           {viewMode === "map" && (
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-1 order-2 lg:order-1"
+              className="order-1 min-w-0 lg:sticky lg:top-28"
             >
-              <div className="sticky top-32">
-                <MapView properties={filteredProperties} />
-              </div>
+              <MapView properties={filteredProperties} />
             </motion.div>
           )}
 
-          {/* Properties Grid */}
           <div
             className={
               viewMode === "map"
-                ? "Lg:col-span-2 order-1 lg:order-2"
-                : "Lg:col-span-3"
+                ? "order-2 min-w-0"
+                : "w-full"
             }
           >
             {isLoading ? (
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+              <div
+                className={
+                  viewMode === "map"
+                    ? "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1"
+                    : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                }
+                aria-live="polite"
+              >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <div key={item} className="h-[430px] rounded-2xl bg-white shadow-sm overflow-hidden">
                     <div className="h-48 animate-pulse bg-gray-200" />
@@ -840,8 +849,8 @@ export default function PropertyListingPage() {
                 <div
                   className={
                     viewMode === "map"
-                      ? "grid sm:grid-cols-2 gap-6"
-                      : "grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+                      ? "grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-2"
+                      : "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
                   }
                 >
                   {displayedProperties.map((property, index) => (

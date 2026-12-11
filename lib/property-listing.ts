@@ -16,7 +16,9 @@ export interface Property {
   matchLabel: string;
   features: string[];
   documents: number;
-  coordinates: { lat: number; lng: number };
+  coordinates?: { lat: number; lng: number };
+  geocodingQuery?: string;
+  geocodingCountry?: string;
 }
 
 export interface ApiProperty {
@@ -60,6 +62,20 @@ const toNumber = (value: number | string | null | undefined, fallback = 0) => {
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
+const toCoordinate = (value: number | string | null | undefined) => {
+  if (value === undefined || value === null || value === "") return undefined;
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(parsed) ? parsed : undefined;
+};
+
+const isUsablePlacePart = (value: string | null | undefined) =>
+  Boolean(
+    value?.trim() &&
+      !["à compléter", "unknown", "not specified", "n/a"].includes(
+        value.trim().toLowerCase()
+      )
+  );
+
 export function mapApiProperty(property: ApiProperty): Property {
   const location = property.location;
   const locationParts = [
@@ -70,6 +86,27 @@ export function mapApiProperty(property: ApiProperty): Property {
     location?.country,
   ].filter(Boolean);
   const documentCount = Object.values(property.documents || {}).filter(Boolean).length;
+  const latitude = toCoordinate(location?.coordinates?.latitude);
+  const longitude = toCoordinate(location?.coordinates?.longitude);
+  const coordinates =
+    latitude !== undefined &&
+    longitude !== undefined &&
+    latitude >= -90 &&
+    latitude <= 90 &&
+    longitude >= -180 &&
+    longitude <= 180 &&
+    (latitude !== 0 || longitude !== 0)
+      ? { lat: latitude, lng: longitude }
+      : undefined;
+  const geocodingParts = [
+    location?.address_line_1,
+    location?.address_line_2,
+    location?.city,
+    location?.district,
+    location?.state,
+  ].filter(isUsablePlacePart);
+  const geocodingQuery =
+    geocodingParts.length > 0 ? geocodingParts.join(", ") : undefined;
 
   return {
     id: property.id,
@@ -89,6 +126,9 @@ export function mapApiProperty(property: ApiProperty): Property {
     currency: property.pricing?.currency || "EUR",
     verified: documentCount > 0,
     available: property.classification?.listing_status?.toLowerCase() === "published",
+    coordinates,
+    geocodingQuery,
+    geocodingCountry: location?.country || undefined,
     matchScore: 90,
     matchLabel: "Available property",
     features: property.description
@@ -98,9 +138,5 @@ export function mapApiProperty(property: ApiProperty): Property {
           property.classification?.sub_type || "Residential property",
         ],
     documents: documentCount,
-    coordinates: {
-      lat: toNumber(location?.coordinates?.latitude, 46.8182),
-      lng: toNumber(location?.coordinates?.longitude, 8.2275),
-    },
   };
 }

@@ -554,7 +554,10 @@ export default function PropertyDetailsPage() {
             />
 
             {/* Life Around Property */}
-            <LifeAroundProperty nearbyPlaces={property.nearbyPlaces} />
+            <LifeAroundProperty
+              nearbyPlaces={property.nearbyPlaces}
+              coordinates={property.coordinates}
+            />
 
             {/* Purchase Costs & Verification */}
             <div className="grid md:grid-cols-2 gap-6">

@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Fragment } from "react";
 import Image from "next/image";
-import "mapbox-gl/dist/mapbox-gl.css";
 
 import {
   Search,
