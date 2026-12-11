@@ -406,11 +406,11 @@ function HeroSection() {
                     <step.icon className="h-3 w-3" strokeWidth={1.8} />
                   </span>
 
-                  <span className="mt-1.5 text-[7px] font-semibold tracking-[0.1em] text-slate-400">
+                  <span className="mt-1.5 text-[10px] font-semibold tracking-[0.1em] text-slate-400">
                     {step.number}
                   </span>
 
-                  <span className="mt-0.5 text-[7px] text-slate-500">
+                  <span className="mt-0.5 text-[10px] text-slate-500">
                     {step.label}
                   </span>
                 </div>
@@ -603,7 +603,7 @@ function WorldMap() {
           <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_3px_8px_rgba(37,99,235,0.35)]">
             <MapPin className="h-2.5 w-2.5" fill="currentColor" strokeWidth={1.5} />
           </span>
-          <span className="whitespace-nowrap text-[7px] font-semibold text-slate-600">
+          <span className="whitespace-nowrap text-[10px] font-semibold text-slate-600">
             {pin.name}
           </span>
         </div>
@@ -679,12 +679,12 @@ function DestinationIntelligence() {
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute bottom-1.5 left-1.5 rounded bg-black/35 px-1.5 py-0.5 text-[7px] font-semibold text-white">
+                  <span className="absolute bottom-1.5 left-1.5 rounded bg-black/35 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                     Atlantic coast
                   </span>
                 </div>
 
-                <p className="mt-3 text-[8.5px] leading-[1.5] text-slate-500">
+                <p className="mt-3 text-[11.5px] leading-[1.5] text-slate-500">
                   Atlantic views, welcoming regions and an established
                   international community.
                 </p>
@@ -693,7 +693,7 @@ function DestinationIntelligence() {
                   {["Coastal lifestyle", "Healthcare", "Local Angels"].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-slate-50 px-1.5 py-1 text-[7px] font-medium text-slate-500"
+                      className="rounded bg-slate-50 px-1.5 py-1 text-[10px] font-medium text-slate-500"
                     >
                       {tag}
                     </span>
@@ -729,7 +729,7 @@ function DestinationIntelligence() {
                         </span>
 
                         {index === 0 ? (
-                          <span className="text-[7px] font-bold tracking-wider text-emerald-500">
+                          <span className="text-[10px] font-bold tracking-wider text-emerald-500">
                             Active
                           </span>
                         ) : null}
@@ -811,7 +811,7 @@ function PriorityDestinations() {
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent" />
 
                   {destination.badge ? (
-                    <span className="absolute left-2 top-2 rounded bg-black/35 px-1.5 py-0.5 text-[7px] font-semibold text-white backdrop-blur-sm">
+                    <span className="absolute left-2 top-2 rounded bg-black/35 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
                       {destination.badge}
                     </span>
                   ) : null}
@@ -822,7 +822,7 @@ function PriorityDestinations() {
                     {destination.name}
                   </h3>
 
-                  <p className="mt-2 min-h-[28px] text-[8.5px] leading-[1.5] text-slate-500">
+                  <p className="mt-2 min-h-[28px] text-[11.5px] leading-[1.5] text-slate-500">
                     {destination.description}
                   </p>
 
@@ -830,7 +830,7 @@ function PriorityDestinations() {
                     {destination.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-slate-50 px-1.5 py-0.5 text-[7px] font-medium text-slate-500"
+                        className="rounded bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-500"
                       >
                         {tag}
                       </span>
@@ -916,12 +916,12 @@ function OtherCountries() {
                     {country.name}
                   </h3>
 
-                  <p className="mt-1 max-w-[280px] text-[8.5px] leading-[1.45] text-slate-500">
+                  <p className="mt-1 max-w-[280px] text-[11.5px] leading-[1.45] text-slate-500">
                     {country.description}
                   </p>
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[7px] font-bold text-emerald-600">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600">
                       <BadgeCheck className="h-2.5 w-2.5" />
                       Verified information
                     </span>
@@ -1248,7 +1248,7 @@ function ResourcesSection() {
                 {resource.text}
               </p>
 
-              <button className="mt-6 text-[8.5px] font-bold text-sky-600 transition hover:text-sky-700">
+              <button className="mt-6 text-[11.5px] font-bold text-sky-600 transition hover:text-sky-700">
                 {resource.action}
               </button>
             </article>
@@ -1330,7 +1330,7 @@ function ExpertiseSection() {
                     {panel.bullets.map((bullet) => (
                       <p
                         key={bullet}
-                        className="flex items-center gap-2 text-[8.5px] font-medium text-slate-600"
+                        className="flex items-center gap-2 text-[11.5px] font-medium text-slate-600"
                       >
                         <span className="h-1 w-1 rounded-full bg-sky-500" />
                         {bullet}
@@ -1380,7 +1380,7 @@ function JourneyTimeline() {
               <div key={step.number} className="relative z-10 flex-1">
                 <div className="flex flex-col items-center">
                   <span
-                    className={`flex h-[29px] w-[29px] items-center justify-center rounded-full border bg-white text-[7px] font-bold ${
+                    className={`flex h-[29px] w-[29px] items-center justify-center rounded-full border bg-white text-[10px] font-bold ${
                       step.active
                         ? "border-emerald-300 text-emerald-500 shadow-[0_0_0_4px_rgba(110,231,183,0.12)]"
                         : "border-slate-200 text-slate-500"
@@ -1390,7 +1390,7 @@ function JourneyTimeline() {
                   </span>
 
                   <span
-                    className={`mt-2 text-[7px] font-bold  tracking-[0.08em] ${
+                    className={`mt-2 text-[10px] font-bold  tracking-[0.08em] ${
                       step.active ? "text-emerald-600" : "text-slate-500"
                     }`}
                   >
