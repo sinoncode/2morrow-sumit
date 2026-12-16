@@ -319,6 +319,96 @@ const similarProperties = [
   },
 ];
 
+const getLocationLanguages = (
+  city: string,
+  canton: string,
+  country: string
+): string[] => {
+  const normalizedCity = city.toLowerCase().trim();
+  const normalizedCanton = canton.toLowerCase().trim();
+  const normalizedCountry = country.toLowerCase().trim();
+
+  // Spain
+  if (normalizedCountry === "spain") {
+    return ["Spanish"];
+  }
+
+  // Switzerland — use the local language of the canton.
+  if (normalizedCountry === "switzerland") {
+    const frenchCantons = [
+      "geneva",
+      "vaud",
+      "neuchâtel",
+      "jura",
+    ];
+
+    const germanCantons = [
+      "zurich",
+      "lucerne",
+      "bern",
+      "zug",
+      "schwyz",
+      "uri",
+      "obwalden",
+      "nidwalden",
+      "glarus",
+      "basel-stadt",
+      "basel-landschaft",
+      "schaffhausen",
+      "appenzell ausserrhoden",
+      "appenzell innerrhoden",
+      "st. gallen",
+      "thurgau",
+      "aargau",
+      "solothurn",
+    ];
+
+    const italianCantons = ["ticino"];
+
+    if (frenchCantons.includes(normalizedCanton)) {
+      return ["French"];
+    }
+
+    if (germanCantons.includes(normalizedCanton)) {
+      return ["German"];
+    }
+
+    if (italianCantons.includes(normalizedCanton)) {
+      return ["Italian"];
+    }
+
+    // Valais is multilingual; use a more precise city-level mapping.
+    if (normalizedCanton === "valais") {
+      const frenchSpeakingCities = [
+        "sion",
+        "martigny",
+        "monthey",
+        "sierre",
+      ];
+
+      const germanSpeakingCities = [
+        "brig",
+        "visp",
+        "zermatt",
+      ];
+
+      if (frenchSpeakingCities.includes(normalizedCity)) {
+        return ["French"];
+      }
+
+      if (germanSpeakingCities.includes(normalizedCity)) {
+        return ["German"];
+      }
+
+      return ["French", "German"];
+    }
+
+    return ["German", "French", "Italian"];
+  }
+
+  return ["English"];
+};
+
 const mapApiProperty = (apiProperty: ApiProperty): Property => {
   const location = apiProperty.location || {};
   const dimensions = apiProperty.dimensions || {};
@@ -344,6 +434,19 @@ const mapApiProperty = (apiProperty: ApiProperty): Property => {
     location.state,
     location.country,
   ].filter((part): part is string => typeof part === "string" && Boolean(part));
+  const city = textValue(location.city, "");
+const canton = textValue(location.state, "");
+const country = textValue(location.country, "");
+
+const localLanguages = getLocationLanguages(
+  city,
+  canton,
+  country
+);
+
+const propertyLocation =
+[city, canton, country]
+    .filter(Boolean).join(", ") || "Location not specified";
   const features: string[] = [];
   if (dimensions.living_area) features.push(`${dimensions.living_area} m² living area`);
   if (dimensions.bedrooms) features.push(`${dimensions.bedrooms} bedrooms`);
@@ -404,7 +507,17 @@ const mapApiProperty = (apiProperty: ApiProperty): Property => {
         occupancyStatus: Boolean(apiProperty.documents?.id_proof),
       },
     },
-    localInsight: propertyData.localInsight,
+    localInsight: {
+  advisor: {
+    ...propertyData.localInsight.advisor,
+    name: "2morrow Agency",
+    role: "Property Advisory Team",
+    location: propertyLocation,
+    languages: localLanguages,
+    quote:
+      "Our team is here to help you understand the local property market, neighbourhood and opportunities in this area.",
+  },
+},
     nearbyPlaces: [],
     coordinates: { lat: numberValue(coordinates?.latitude, 46.8182), lng: numberValue(coordinates?.longitude, 8.2275) },
   };
@@ -566,7 +679,10 @@ export default function PropertyDetailsPage() {
             </div>
 
             {/* Local Insight */}
-            <LocalInsight advisor={property.localInsight.advisor} />
+           <LocalInsight
+  advisor={property.localInsight.advisor}
+  onContact={() => setShowContactForm(true)}
+/>
 
             {/* Similar Properties */}
             <SimilarProperties properties={similarProperties} />
@@ -704,13 +820,14 @@ export default function PropertyDetailsPage() {
 
       {/* Contact Form Modal */}
       <AnimatePresence>
-        {showContactForm && (
-          <ContactForm
-            property={property}
-            onClose={() => setShowContactForm(false)}
-          />
-        )}
-      </AnimatePresence>
+  {showContactForm && (
+    <ContactForm
+      property={property}
+      title="Contact Agency"
+      onClose={() => setShowContactForm(false)}
+    />
+  )}
+</AnimatePresence>
     </div>
   );
 }

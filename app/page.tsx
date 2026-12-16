@@ -268,7 +268,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white text-gray-900 overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20">
+      <section className="relative min-h-[65vh] flex items-center pt-20">
         <div className="absolute inset-0 bg-gradient-to-br from-white-100 via-white to-white " />
         <div className="absolute right-0 top-0 w-1/2 h-full hidden lg:block">
           <div className="relative w-full h-full">

@@ -14,9 +14,10 @@ interface Property {
 interface ContactFormProps {
   property: Property;
   onClose: () => void;
+  title?: string;
 }
 
-export default function ContactForm({ property, onClose }: ContactFormProps) {
+export default function ContactForm({ property, onClose, title = "Check availability", }: ContactFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -51,7 +52,7 @@ export default function ContactForm({ property, onClose }: ContactFormProps) {
       >
         {/* Header */}
         <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
-          <h2 className="text-xl font-bold text-gray-900">Check availability</h2>
+          <h2 className="text-xl font-bold text-gray-900">{title}</h2>
           <button
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"

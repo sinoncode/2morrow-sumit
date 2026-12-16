@@ -85,6 +85,7 @@ export default function PropertyCard({
       </div>
 
       {/* Content */}
+      <Link href={`/property-details?id=${property.id}`} className="text-sky-500 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
       <div className="p-4">
         <h3 className="font-bold text-gray-900 mb-1 line-clamp-1">
           {property.title}
@@ -133,12 +134,13 @@ export default function PropertyCard({
             <FileText className="w-3 h-3" />
             {property.documents} Of 5 documents available
           </span>
-          <Link href={`/property-details?id=${property.id}`} className="text-sky-500 text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all">
+          
             More details
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          
         </div>
       </div>
+      </Link>
     </motion.div>
   );
 }
