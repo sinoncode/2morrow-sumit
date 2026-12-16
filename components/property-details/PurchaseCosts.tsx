@@ -18,7 +18,7 @@ export default function PurchaseCosts({ costs }: PurchaseCostsProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.7 }}
-      className="bg-white rounded-2xl p-6 shadow-sm"
+      className="bg-white w-full rounded-2xl p-6 shadow-sm"
     >
       <h3 className="text-xl font-bold text-gray-900 mb-2">
         Estimated purchase costs

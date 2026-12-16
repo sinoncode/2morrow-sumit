@@ -61,9 +61,11 @@ export async function GET() {
     do {
       const separator = apiUrl.includes("?") ? "&" : "?";
       const response = await fetch(`${apiUrl}${separator}page=${page}`, {
-        headers: { Accept: "application/json" },
-        next: { revalidate: 300 },
-      });
+  headers: {
+    Accept: "application/json",
+  },
+  cache: "no-store",
+});
 
       if (!response.ok) {
         throw new Error(`Properties API returned ${response.status}`);

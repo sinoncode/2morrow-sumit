@@ -76,6 +76,8 @@ interface Property {
   title: string;
   location: string;
   price: number;
+  city: string;
+country: string;
   currency: string;
   area: number;
   bedrooms: number;
@@ -173,6 +175,8 @@ const propertyData: Property = {
   title: "Bright 3-bedroom apartment near the beach",
   location: "Santa pola, alicante, spain",
   price: 165000,
+  city: "Santa Pola",
+country: "Spain",
   currency: "EUR",
   area: 82,
   bedrooms: 3,
@@ -283,41 +287,41 @@ const propertyData: Property = {
 };
 
 // Similar properties data
-const similarProperties = [
-  {
-    id: 2,
-    title: "2-bedroom apartment with sea views",
-    location: "Santa pola, alicante, spain",
-    price: 142000,
-    area: 74,
-    bedrooms: 2,
-    bathrooms: 1,
-    image: "/api/placeholder/400/300",
-    verified: true,
-  },
-  {
-    id: 3,
-    title: "Modern villa with private pool",
-    location: "Gran alacant, santa pola",
-    price: 325000,
-    area: 120,
-    bedrooms: 3,
-    bathrooms: 2,
-    image: "/api/placeholder/400/300",
-    verified: true,
-  },
-  {
-    id: 4,
-    title: "3-bedroom penthouse with large terrace",
-    location: "Santa pola, alicante, spain",
-    price: 198000,
-    area: 98,
-    bedrooms: 3,
-    bathrooms: 2,
-    image: "/api/placeholder/400/300",
-    verified: true,
-  },
-];
+// const similarProperties = [
+//   {
+//     id: 2,
+//     title: "2-bedroom apartment with sea views",
+//     location: "Santa pola, alicante, spain",
+//     price: 142000,
+//     area: 74,
+//     bedrooms: 2,
+//     bathrooms: 1,
+//     image: "/api/placeholder/400/300",
+//     verified: true,
+//   },
+//   {
+//     id: 3,
+//     title: "Modern villa with private pool",
+//     location: "Gran alacant, santa pola",
+//     price: 325000,
+//     area: 120,
+//     bedrooms: 3,
+//     bathrooms: 2,
+//     image: "/api/placeholder/400/300",
+//     verified: true,
+//   },
+//   {
+//     id: 4,
+//     title: "3-bedroom penthouse with large terrace",
+//     location: "Santa pola, alicante, spain",
+//     price: 198000,
+//     area: 98,
+//     bedrooms: 3,
+//     bathrooms: 2,
+//     image: "/api/placeholder/400/300",
+//     verified: true,
+//   },
+// ];
 
 const getLocationLanguages = (
   city: string,
@@ -466,6 +470,8 @@ const propertyLocation =
     title: textValue(apiProperty.title, `Property ${apiProperty.id}`),
     location: locationParts.join(", ") || "Location not specified",
     price,
+     city,
+  country,
     currency,
     area: numberValue(dimensions.living_area || dimensions.gross_floor_area),
     bedrooms: numberValue(dimensions.bedrooms),
@@ -529,6 +535,11 @@ export default function PropertyDetailsPage() {
   const [loadError, setLoadError] = useState("");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [similarProperties, setSimilarProperties] = useState<
+  Property[]
+>([]);
+
+const [isSimilarLoading, setIsSimilarLoading] = useState(false);
   const [showLightbox, setShowLightbox] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
   const [expandedSections, setExpandedSections] = useState<string[]>(["description"]);
@@ -557,6 +568,105 @@ export default function PropertyDetailsPage() {
       .finally(() => setIsLoading(false));
   }, []);
 
+
+  useEffect(() => {
+  if (!property) return;
+
+  let isMounted = true;
+
+  const fetchSimilarProperties = async () => {
+    try {
+      setIsSimilarLoading(true);
+
+      const response = await fetch("/api/properties", {
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to fetch similar properties.");
+      }
+
+      const payload = await response.json();
+
+      // Your existing API route returns an array.
+      const apiProperties: ApiProperty[] = Array.isArray(payload)
+        ? payload
+        : [];
+
+      const currentCity = property.city.trim().toLowerCase();
+      const currentCountry = property.country.trim().toLowerCase();
+      const currentType = property.type.trim().toLowerCase();
+
+      // Convert API properties into the existing property structure.
+      const candidates = apiProperties
+        .filter((item) => item.id !== property.id)
+        .map((item) => mapApiProperty(item));
+
+      // Only use properties with a matching location.
+      const matchingProperties = candidates.filter((item) => {
+        const sameCity =
+          currentCity &&
+          item.city.trim().toLowerCase() === currentCity;
+
+        const sameCountry =
+          currentCountry &&
+          item.country.trim().toLowerCase() === currentCountry;
+
+        return Boolean(sameCity || sameCountry);
+      });
+
+      // Prioritise same-city and same-type properties.
+      matchingProperties.sort((a, b) => {
+        const score = (item: Property) => {
+          let result = 0;
+
+          if (
+            currentCity &&
+            item.city.trim().toLowerCase() === currentCity
+          ) {
+            result += 100;
+          }
+
+          if (item.type.trim().toLowerCase() === currentType) {
+            result += 30;
+          }
+
+          if (property.price > 0 && item.price > 0) {
+            const difference =
+              Math.abs(item.price - property.price) / property.price;
+
+            if (difference <= 0.2) result += 20;
+          }
+
+          return result;
+        };
+
+        return score(b) - score(a);
+      });
+
+      // Display a maximum of three properties.
+      if (isMounted) {
+        setSimilarProperties(matchingProperties.slice(0, 3));
+      }
+    } catch (error) {
+      console.error("Similar properties error:", error);
+
+      if (isMounted) {
+        setSimilarProperties([]);
+      }
+    } finally {
+      if (isMounted) {
+        setIsSimilarLoading(false);
+      }
+    }
+  };
+
+  fetchSimilarProperties();
+
+  return () => {
+    isMounted = false;
+  };
+}, [property]);
   // Toggle favorite
   const toggleFavorite = useCallback(() => {
     setIsFavorite((prev) => !prev);
@@ -673,11 +783,82 @@ export default function PropertyDetailsPage() {
             />
 
             {/* Purchase Costs & Verification */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <PurchaseCosts costs={property.estimatedCosts} />
-              <PropertyVerification status={property.verificationStatus} verifiedDate={property.verifiedDate} />
-            </div>
+            {(() => {
+              const placeholders = [
+                "",
+                "pending",
+                "to be confirmed",
+                "tbc",
+                "not available",
+                "not specified",
+                "not verified",
+                "unverified",
+                "awaiting verification",
+                "n/a",
+                "na",
+                "none",
+                "null",
+                "undefined",
+                "-",
+                "--",
+              ];
 
+              const isValidValue = (value: unknown): boolean => {
+                if (value === null || value === undefined) return false;
+
+                if (typeof value === "string") {
+                  return !placeholders.includes(value.trim().toLowerCase());
+                }
+
+                if (typeof value === "number") {
+                  return value > 0;
+                }
+
+                if (typeof value === "boolean") {
+                  return value;
+                }
+
+                if (Array.isArray(value)) {
+                  return value.some(isValidValue);
+                }
+
+                if (typeof value === "object") {
+                  return Object.values(value).some(isValidValue);
+                }
+
+                return false;
+              };
+
+              const hasPurchaseCosts = isValidValue(property.estimatedCosts);
+              const hasVerification =
+                isValidValue(property.verificationStatus) ||
+                isValidValue(property.verifiedDate);
+
+              if (!hasPurchaseCosts && !hasVerification) {
+                return null;
+              }
+
+              return (
+                <div
+                  className={`grid grid-cols-1 gap-6 ${
+                    hasPurchaseCosts && hasVerification
+                      ? "md:grid-cols-2"
+                      : "md:grid-cols-1"
+                  }`}
+                >
+                  {hasPurchaseCosts && (
+                    <PurchaseCosts costs={property.estimatedCosts} />
+                  )}
+
+                  {hasVerification && (
+                    <PropertyVerification
+                      status={property.verificationStatus}
+                      verifiedDate={property.verifiedDate}
+                    />
+                  )}
+                </div>
+              );
+            })()}
             {/* Local Insight */}
            <LocalInsight
   advisor={property.localInsight.advisor}
@@ -685,7 +866,11 @@ export default function PropertyDetailsPage() {
 />
 
             {/* Similar Properties */}
-            <SimilarProperties properties={similarProperties} />
+            <SimilarProperties
+  properties={similarProperties}
+  locationLabel={property.city || property.country}
+  isLoading={isSimilarLoading}
+/>
           </div>
 
           {/* Right Column - Sidebar */}
