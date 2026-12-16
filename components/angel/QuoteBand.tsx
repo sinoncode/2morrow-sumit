@@ -10,7 +10,7 @@ export default function QuoteBand() {
           <div className="group relative h-[300px] w-full overflow-hidden rounded-2xl sm:h-[360px] lg:h-[420px]">
 
             <img
-              src="/images/angel/love.png"
+              src="/images/angel/Angels_in_Work_USA.png"
               alt="Coastal terrace overlooking the sea"
               loading="lazy"
               className="

@@ -83,6 +83,12 @@ export interface GoogleMapsApi {
       map: GoogleMapInstance;
       position: GoogleMapsLatLng;
       title: string;
+      label?: {
+        text: string;
+        color?: string;
+        fontSize?: string;
+        fontWeight?: string;
+      };
       icon?: {
         url: string;
         scaledSize: GoogleMapsSize;
