@@ -66,10 +66,24 @@ export default function TechnicalDetails({
       transition={{ duration: 0.5, delay: 0.4 }}
       className="rounded-2xl bg-white p-6 shadow-sm"
     >
-      <h3 className="mb-4 text-xl font-bold text-gray-900">
-        Technical details
-      </h3>
-
+      <motion.h3
+  className="mb-4 w-fit bg-clip-text text-xl font-bold text-transparent"
+  style={{
+    backgroundImage:
+      "linear-gradient(90deg, #2780c3, #51a898, #2780c3, #51a898)",
+    backgroundSize: "200% auto",
+  }}
+  animate={{
+    backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+  }}
+  transition={{
+    duration: 5,
+    repeat: Infinity,
+    ease: "linear",
+  }}
+>
+  Technical details
+</motion.h3>
       <div className="space-y-3">
         {entries.map(([key, value], index) => (
           <motion.div
