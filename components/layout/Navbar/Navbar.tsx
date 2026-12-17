@@ -75,6 +75,7 @@ const navItems: NavItem[] = [
     { label: 'Angels', href: '/angels' },
     { label: 'Articles', href: '/articles' },
     { label: 'About us', href: '/about' },
+    { label: "FAQ", href: "/faq" },
 ];
 
 // ============================================
