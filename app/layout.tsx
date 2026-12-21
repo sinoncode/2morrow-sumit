@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Navbar from '@/components/layout/Navbar/Navbar';
-import Footer from '@/components/layout/Footer/Footer';
 import { siteConfig } from '@/config/site';
 import AuthProvider from "@/components/auth/AuthProvider";
 import { Toaster } from "sonner";
+import SiteShell from "@/components/layout/SiteShell";
 export const metadata: Metadata = {
   title: {
     default: `${siteConfig.name}`,
@@ -58,8 +57,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <AuthProvider>
-          <Navbar />
-          <main className="min-h-screen pt-16 sm:pt-18 lg:pt-20">
+          <SiteShell>
             {children}
              <Toaster
           position="top-right"
@@ -67,8 +65,7 @@ export default function RootLayout({
           closeButton
           duration={3500}
         />
-          </main>
-          <Footer />
+          </SiteShell>
         </AuthProvider>
       </body>
     </html>

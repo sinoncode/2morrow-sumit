@@ -61,7 +61,7 @@ const navItems: NavItem[] = [
     // { label: 'Sell', href: '/sell' },
     {
         label: 'Destinations',
-        href: '/destinations/new-york',
+        href: '/destinations',
         // dropdown: [
         //     { label: 'New york', href: '/destinations/new-york', description: 'Luxury apartments & penthouses' },
         //     { label: 'Los angeles', href: '/destinations/los-angeles', description: 'Modern villas & beach houses' },
