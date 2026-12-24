@@ -4,6 +4,14 @@ import React, { useState, useEffect, useCallback, useRef, useId } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+
+import MegaMenu from "./MegaMenu";
+import MobileMegaMenu from "./MobileMegaMenu";
+import { navItems } from "./mega-menu-data";
+import type { NavItem } from "./mega-menu-data";
+
+
+
 import {
     Menu,
     X,
@@ -38,45 +46,19 @@ import LogoText from '@/public/images/logo/image 141.png';
 // TYPES & INTERFACES
 // ============================================
 
-interface NavItem {
-    label: string;
-    href: string;
-    dropdown?: NavDropdownItem[];
-}
+// interface NavItem {
+//   label: string;
+//   href: string;
+//   dropdown?: MegaMenuConfig;
+// }
 
-interface NavDropdownItem {
-    label: string;
-    href: string;
-    description?: string;
-    icon?: React.ReactNode;
-}
 
-// ============================================
-// NAVIGATION DATA
-// ============================================
-
-const navItems: NavItem[] = [
-    { label: 'Properties', href: '/properties' },
-    { label: 'Your life project', href: '/life-project' },
-    // { label: 'Sell', href: '/sell' },
-    {
-        label: 'Destinations',
-        href: '/destinations',
-        // dropdown: [
-        //     { label: 'New york', href: '/destinations/new-york', description: 'Luxury apartments & penthouses' },
-        //     { label: 'Los angeles', href: '/destinations/los-angeles', description: 'Modern villas & beach houses' },
-        //     { label: 'Miami', href: '/destinations/miami', description: 'Waterfront properties' },
-        //     { label: 'London', href: '/destinations/london', description: 'Historic & contemporary homes' },
-        //     { label: 'Dubai', href: '/destinations/dubai', description: 'Ultra-luxury residences' },
-        // ],
-    },
-    
-    { label: 'Real Estate', href: '/real-estate' },
-    { label: 'Angels', href: '/angels' },
-    { label: 'Articles', href: '/articles' },
-    { label: 'About us', href: '/about' },
-    { label: "FAQ", href: "/faq" },
-];
+// interface NavDropdownItem {
+//     label: string;
+//     href: string;
+//     description?: string;
+//     icon?: React.ReactNode;
+// }
 
 // ============================================
 // ANIMATION VARIANTS
@@ -377,115 +359,64 @@ function ProfileDropdown({
 // DESKTOP NAV ITEM COMPONENT
 // ============================================
 
-const DesktopNavItem = ({ item, isActive }: { item: NavItem; isActive: boolean }) => {
-    const [isHovered, setIsHovered] = useState(false);
-    const hasDropdown = !!item.dropdown;
+const DesktopNavItem = ({
+    item,
+    isActive,
+    isOpen,
+    onOpen,
+    onClose,
+}: {
+    item: NavItem;
+    isActive: boolean;
+    isOpen: boolean;
+    onOpen: () => void;
+    onClose: () => void;
+}) => {
+    const hasMenu = Boolean(item.menu);
 
     return (
-        <motion.div
-            className="relative"
-            onHoverStart={() => setIsHovered(true)}
-            onHoverEnd={() => setIsHovered(false)}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-        >
+        <div className="relative">
             <Link
                 href={item.href}
+                onMouseEnter={hasMenu ? onOpen : onClose}
+                onFocus={hasMenu ? onOpen : onClose}
+                aria-haspopup={hasMenu ? "true" : undefined}
+                aria-expanded={hasMenu ? isOpen : undefined}
                 className={cn(
-                    'relative flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors duration-200',
-                    'rounded-lg group',
-                    isActive
-                        ? 'text-[#2E86C1]'
-                        : 'text-gray-700 hover:text-[#2E86C1]'
+                    "relative flex items-center gap-1.5 rounded-full px-3 py-3 text-[12px] font-semibold transition-colors duration-200 2xl:px-4 2xl:text-[13px]",
+                    isActive || isOpen
+                        ? "text-[#2780C3]"
+                        : "text-[#273747] hover:text-[#2780C3]"
                 )}
             >
-                {/* Hover Background */}
-                <motion.span
-                    className="absolute inset-0 bg-[#2E86C1]/5 rounded-lg -z-10"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: isHovered ? 1 : 0, scale: isHovered ? 1 : 0.8 }}
-                    transition={{ duration: 0.2 }}
-                />
+                <span>{item.label}</span>
 
-                <span className="relative">
-                    {item.label}
-                    {/* Active Indicator */}
-                    {isActive && (
-                        <motion.span
-                            className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-[#2E86C1] to-[#5DADE2] rounded-full"
-                            layoutId="activeNavIndicator"
-                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        />
-                    )}
-                </span>
-
-                {hasDropdown && (
+                {hasMenu && (
                     <motion.span
-                        animate={{ rotate: isHovered ? 180 : 0 }}
-                        transition={{ duration: 0.2 }}
+                        animate={{ rotate: isOpen ? 180 : 0 }}
+                        transition={{ duration: 0.22 }}
                     >
-                        <ChevronDown className="w-3.5 h-3.5" />
+                        <ChevronDown className="h-3.5 w-3.5" />
                     </motion.span>
                 )}
-            </Link>
 
-            {/* Dropdown Menu */}
-            <AnimatePresence>
-                {hasDropdown && isHovered && (
-                    <motion.div
-                        variants={dropdownVariants}
-                        initial="hidden"
-                        animate="visible"
-                        exit="hidden"
-                        className="absolute top-full left-0 mt-2 w-72 origin-top-left"
-                    >
-                        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-                            {/* Dropdown Arrow */}
-                            <div className="absolute -top-2 left-8 w-4 h-4 bg-white border-l border-t border-gray-100 rotate-45" />
-
-                            <div className="relative p-2">
-                                {item.dropdown?.map((dropdownItem, index) => (
-                                    <motion.div
-                                        key={dropdownItem.href}
-                                        initial={{ opacity: 0, x: -10 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: index * 0.05 }}
-                                    >
-                                        <Link
-                                            href={dropdownItem.href}
-                                            className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#2E86C1]/5 transition-colors duration-200 group/item"
-                                        >
-                                            <div className="flex-1">
-                                                <p className="font-medium text-gray-900 group-hover/item:text-[#2E86C1] transition-colors">
-                                                    {dropdownItem.label}
-                                                </p>
-                                                {dropdownItem.description && (
-                                                    <p className="text-xs text-gray-500 mt-0.5">
-                                                        {dropdownItem.description}
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </Link>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </div>
-                    </motion.div>
+                {(isActive || isOpen) && (
+                    <motion.span
+                        layoutId="activeMegaMenuIndicator"
+                        className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#2780C3]"
+                    />
                 )}
-            </AnimatePresence>
-        </motion.div>
-
+            </Link>
+        </div>
     );
 };
-
 // ============================================
 // MOBILE NAV ITEM COMPONENT
 // ============================================
 
 const MobileNavItem = ({ item, isActive, onClose }: { item: NavItem; isActive: boolean; onClose: () => void }) => {
     const [isExpanded, setIsExpanded] = useState(false);
-    const hasDropdown = !!item.dropdown;
+    const hasDropdown = Boolean(item.menu);
 
     return (
         <motion.div variants={mobileNavItemVariants} className="overflow-hidden">
@@ -517,9 +448,9 @@ const MobileNavItem = ({ item, isActive, onClose }: { item: NavItem; isActive: b
                                 className="overflow-hidden"
                             >
                                 <div className="pl-4 py-2 space-y-1">
-                                    {item.dropdown?.map((dropdownItem) => (
+                                    {item.menu?.links.map((dropdownItem) => (
                                         <Link
-                                            key={dropdownItem.href}
+                                            key={dropdownItem.id}
                                             href={dropdownItem.href}
                                             onClick={onClose}
                                             className="block px-4 py-2.5 text-sm text-gray-600 hover:text-[#2E86C1] hover:bg-[#2E86C1]/5 rounded-lg transition-colors"
@@ -555,13 +486,16 @@ const MobileNavItem = ({ item, isActive, onClose }: { item: NavItem; isActive: b
 // ============================================
 
 export default function Navbar() {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [mobileMenuPath, setMobileMenuPath] = useState<string | null>(null);
     const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
     const [loginOpen, setLoginOpen] = useState(false);
     const [forgotPasswordOpen, setForgotPasswordOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
     const pathname = usePathname();
+    const isMobileMenuOpen = mobileMenuPath === pathname;
+    const setIsMobileMenuOpen = (isOpen: boolean) =>
+        setMobileMenuPath(isOpen ? pathname : null);
     const router = useRouter();
     const register = useAuthStore((state) => state.register);
     const login = useAuthStore((state) => state.login);
@@ -571,6 +505,42 @@ export default function Navbar() {
     const isAuthInitialized = useAuthStore((state) => state.isInitialized);
     const logout = useAuthStore((state) => state.logout);
     const [logoutError, setLogoutError] = useState<string | null>(null);
+
+    const [activeMegaMenu, setActiveMegaMenu] = useState<string | null>(null);
+
+const megaMenuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(
+  null
+);
+
+const openMegaMenu = useCallback((label: string) => {
+  if (megaMenuCloseTimer.current) {
+    clearTimeout(megaMenuCloseTimer.current);
+    megaMenuCloseTimer.current = null;
+  }
+
+  setActiveMegaMenu(label);
+}, []);
+
+const closeMegaMenu = useCallback(() => {
+  if (megaMenuCloseTimer.current) {
+    clearTimeout(megaMenuCloseTimer.current);
+  }
+
+  megaMenuCloseTimer.current = setTimeout(() => {
+    setActiveMegaMenu(null);
+  }, 180);
+}, []);
+
+
+useEffect(() => {
+  return () => {
+    if (megaMenuCloseTimer.current) {
+      clearTimeout(megaMenuCloseTimer.current);
+    }
+  };
+}, []);
+
+
 
     const closeRegistration = useCallback(() => {
         setIsRegistrationOpen(false);
@@ -663,16 +633,11 @@ export default function Navbar() {
     // Lock body scroll when mobile menu is open
     useLockBody(isMobileMenuOpen);
 
-    // Close mobile menu on route change
-    useEffect(() => {
-        setIsMobileMenuOpen(false);
-    }, [pathname]);
-
     // Close mobile menu on escape key
     useEffect(() => {
         const handleEscape = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
-                setIsMobileMenuOpen(false);
+                setMobileMenuPath(null);
                 setIsSearchOpen(false);
             }
         };
@@ -682,8 +647,10 @@ export default function Navbar() {
     }, []);
 
     const toggleMobileMenu = useCallback(() => {
-        setIsMobileMenuOpen((prev) => !prev);
-    }, []);
+        setMobileMenuPath((activePath) =>
+            activePath === pathname ? null : pathname
+        );
+    }, [pathname]);
 
     const isActiveRoute = useCallback(
         (href: string) => {
@@ -713,15 +680,69 @@ export default function Navbar() {
                         <Logo isScrolled={isScrolled} />
 
                         {/* Desktop Navigation */}
-                        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-                            {navItems.map((item) => (
-                                <DesktopNavItem
-                                    key={item.href}
-                                    item={item}
-                                    isActive={isActiveRoute(item.href)}
-                                />
-                            ))}
-                        </div>
+{/* Desktop Navigation */}
+<div
+    className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
+    onMouseEnter={() => {
+        if (megaMenuCloseTimer.current) {
+            clearTimeout(megaMenuCloseTimer.current);
+            megaMenuCloseTimer.current = null;
+        }
+    }}
+    onMouseLeave={closeMegaMenu}
+>
+    {navItems.map((item) => (
+        <DesktopNavItem
+            key={item.id}
+            item={item}
+            isActive={isActiveRoute(item.href)}
+            isOpen={activeMegaMenu === item.id}
+            onOpen={() => {
+                if (item.menu) {
+                    openMegaMenu(item.id);
+                } else {
+                    setActiveMegaMenu(null);
+                }
+            }}
+            onClose={() => setActiveMegaMenu(null)}
+        />
+    ))}
+</div>
+
+{/* Desktop Mega Menu */}
+<AnimatePresence>
+    {activeMegaMenu && (
+        <motion.div
+            key={activeMegaMenu}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{
+                duration: 0.25,
+                ease: [0.22, 1, 0.36, 1],
+            }}
+            onMouseEnter={() => {
+                if (megaMenuCloseTimer.current) {
+                    clearTimeout(megaMenuCloseTimer.current);
+                    megaMenuCloseTimer.current = null;
+                }
+            }}
+            onMouseLeave={closeMegaMenu}
+            className="fixed left-0 right-0 top-20 z-[60] hidden xl:block"
+        >
+            {navItems.find((item) => item.id === activeMegaMenu)?.menu && (
+                <MegaMenu
+                    config={
+                        navItems.find(
+                            (item) => item.id === activeMegaMenu
+                        )!.menu!
+                    }
+                    onClose={() => setActiveMegaMenu(null)}
+                />
+            )}
+        </motion.div>
+    )}
+</AnimatePresence>
 
                         {/* Right Side Actions */}
                         <div className="flex items-center gap-2 sm:gap-3">
@@ -886,16 +907,11 @@ export default function Navbar() {
 
                             {/* Mobile Navigation Links */}
                             <div className="flex-1 overflow-y-auto py-4 px-3">
-                                <nav className="space-y-1">
-                                    {navItems.map((item) => (
-                                        <MobileNavItem
-                                            key={item.href}
-                                            item={item}
-                                            isActive={isActiveRoute(item.href)}
-                                            onClose={() => setIsMobileMenuOpen(false)}
-                                        />
-                                    ))}
-                                </nav>
+                                <nav>
+    <MobileMegaMenu
+        onClose={() => setIsMobileMenuOpen(false)}
+    />
+</nav>
                             </div>
 
                             {/* Mobile Auth Buttons */}

@@ -1,0 +1,352 @@
+export interface MegaMenuLink {
+  id: string;
+  label: string;
+  href: string;
+  description: string;
+  image: string;
+  eyebrow?: string;
+  children?: MegaMenuLink[];
+}
+
+export interface MegaMenuConfig {
+  heading: string;
+  description: string;
+  links: MegaMenuLink[];
+  defaultImage: string;
+  defaultTitle: string;
+  defaultDescription: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  href: string;
+  menu?: MegaMenuConfig;
+}
+
+const image = (name: string) => `/images/mega-menu/${name}.webp`;
+
+export const navItems: NavItem[] = [
+  {
+    id: "properties",
+    label: "Properties",
+    href: "/properties",
+    // menu: {
+    //   heading: "Find your place",
+    //   description:
+    //     "Explore properties and discover the right opportunity for your next move.",
+    //   defaultImage: image("properties"),
+    //   defaultTitle: "Find a place to call your own",
+    //   defaultDescription:
+    //     "Explore carefully selected properties and new opportunities.",
+    //   ctaLabel: "Explore properties",
+    //   ctaHref: "/properties",
+    //   links: [
+    //     {
+    //       id: "all-properties",
+    //       label: "All properties",
+    //       href: "/properties",
+    //       description: "Explore our property collection.",
+    //       image: image("properties"),
+    //     },
+    //     {
+    //       id: "buy-property",
+    //       label: "Buy a property",
+    //       href: "/properties?type=buy",
+    //       description: "Discover properties available to purchase.",
+    //       image: image("buy"),
+    //     },
+    //     {
+    //       id: "rent-property",
+    //       label: "Rent a property",
+    //       href: "/properties?type=rent",
+    //       description: "Find a place that fits your lifestyle.",
+    //       image: image("rent"),
+    //     },
+    //     {
+    //       id: "new-projects",
+    //       label: "New projects",
+    //       href: "/properties?category=new-projects",
+    //       description: "Explore new developments and projects.",
+    //       image: image("new-projects"),
+    //     },
+    //   ],
+    // },
+  },
+
+  {
+    id: "life-project",
+    label: "Your Life Project",
+    href: "/life-project",
+    menu: {
+      heading: "Your life project",
+      description:
+        "Whatever your next chapter looks like, we help you move forward.",
+      defaultImage: image("life-project"),
+      defaultTitle: "Every move begins with a vision",
+      defaultDescription:
+        "Discover how we can support your property journey.",
+      ctaLabel: "Start your life project",
+      ctaHref: "/life-project",
+      links: [
+        {
+          id: "sell",
+          label: "Sell",
+          href: "/life-project",
+          description: "Make your next move with confidence.",
+          image: image("sell"),
+        },
+        {
+          id: "renting-out",
+          label: "Renting Out",
+          href: "/life-project",
+          description: "Find the right approach to renting your property.",
+          image: image("renting-out"),
+        },
+        {
+          id: "keeping",
+          label: "Keeping",
+          href: "/life-project",
+          description: "Make the most of the property you already own.",
+          image: image("keeping"),
+        },
+        {
+          id: "renovating",
+          label: "Renovating",
+          href: "/life-project",
+          description: "Explore the possibilities for your property.",
+          image: image("renovating"),
+        },
+        {
+          id: "developing",
+          label: "Developing or Densifying",
+          href: "/life-project",
+          description: "Unlock the potential of your real estate.",
+          image: image("developing"),
+        },
+        {
+          id: "refinancing",
+          label: "Refinancing",
+          href: "/life-project",
+          description: "Explore your financing possibilities.",
+          image: image("refinancing"),
+        },
+      ],
+    },
+  },
+
+  {
+    id: "destinations",
+    label: "Destinations",
+    href: "/destinations",
+    // menu: {
+    //   heading: "Explore destinations",
+    //   description:
+    //     "Discover inspiring places and find the right location for your future.",
+    //   defaultImage: image("destinations"),
+    //   defaultTitle: "Discover somewhere extraordinary",
+    //   defaultDescription:
+    //     "Explore destinations and the lifestyle they offer.",
+    //   ctaLabel: "View destinations",
+    //   ctaHref: "/destinations",
+    //   links: [
+    //     {
+    //       id: "all-destinations",
+    //       label: "All destinations",
+    //       href: "/destinations",
+    //       description: "Explore all our destinations.",
+    //       image: image("destinations"),
+    //     },
+    //     {
+    //       id: "switzerland",
+    //       label: "Switzerland",
+    //       href: "/destinations",
+    //       description: "Discover the Swiss lifestyle.",
+    //       image: image("switzerland"),
+    //     },
+    //     {
+    //       id: "europe",
+    //       label: "Europe",
+    //       href: "/destinations",
+    //       description: "Explore opportunities across Europe.",
+    //       image: image("europe"),
+    //     },
+    //     {
+    //       id: "international",
+    //       label: "International",
+    //       href: "/destinations",
+    //       description: "Look beyond borders.",
+    //       image: image("international"),
+    //     },
+    //   ],
+    // },
+  },
+
+//   {
+//     id: "real-estate",
+//     label: "Real Estate",
+//     href: "/real-estate",
+//     menu: {
+//       heading: "Real estate",
+//       description:
+//         "Discover the expertise, people and services behind 2morrow.",
+//       defaultImage: image("real-estate"),
+//       defaultTitle: "A connected real estate experience",
+//       defaultDescription:
+//         "Explore the different dimensions of the 2morrow ecosystem.",
+//       ctaLabel: "Discover real estate",
+//       ctaHref: "/real-estate",
+//       links: [
+//         {
+//           id: "real-estate-services",
+//           label: "Real estate services",
+//           href: "/real-estate",
+//           description: "Discover our real estate approach.",
+//           image: image("real-estate"),
+//         },
+//         {
+//           id: "real-estate-opportunities",
+//           label: "Our approach",
+//           href: "/real-estate",
+//           description: "Learn more about our expertise.",
+//           image: image("real-estate-approach"),
+//         },
+//       ],
+//     },
+//   },
+
+  {
+    id: "2morrow",
+    label: "2morrow",
+    href: "/angels",
+    menu: {
+      heading: "The 2morrow ecosystem",
+      description:
+        "Explore our digital expertise, human connections and angel network.",
+      defaultImage: image("2morrow"),
+      defaultTitle: "People, ideas and opportunities",
+      defaultDescription:
+        "Discover the different parts of the 2morrow network.",
+      ctaLabel: "Discover 2morrow",
+      ctaHref: "/angels",
+      links: [
+        {
+          id: "digital",
+          label: "2morrow Digital",
+          href: "/real-estate",
+          description: "Digital solutions and innovation for real estate.",
+          image: image("digital"),
+        },
+        {
+          id: "human-capital",
+          label: "2morrow Human Capital",
+          href: "/real-estate",
+          description: "People, expertise and meaningful connections.",
+          image: image("human-capital"),
+        },
+        {
+          id: "our-angels",
+          label: "Our Angels",
+          href: "/angels",
+          description: "Meet our network and discover its opportunities.",
+          image: image("angels"),
+          children: [
+            {
+              id: "become-angel",
+              label: "Become Angel",
+              href: "/angels",
+              description: "Become part of the 2morrow network.",
+              image: image("become-angel"),
+            },
+            {
+              id: "angel-academy",
+              label: "Angel Academy",
+              href: "/angels",
+              description: "Discover learning and development opportunities.",
+              image: image("angel-academy"),
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
+    id: "articles",
+    label: "Articles",
+    href: "/articles",
+    // menu: {
+    //   heading: "Ideas and insights",
+    //   description:
+    //     "Explore perspectives, inspiration and knowledge from the real estate world.",
+    //   defaultImage: image("articles"),
+    //   defaultTitle: "Ideas that move you forward",
+    //   defaultDescription: "Read the latest stories and insights from 2morrow.",
+    //   ctaLabel: "Read all articles",
+    //   ctaHref: "/articles",
+    //   links: [
+    //     {
+    //       id: "all-articles",
+    //       label: "All articles",
+    //       href: "/articles",
+    //       description: "Browse our latest publications.",
+    //       image: image("articles"),
+    //     },
+    //     {
+    //       id: "property-insights",
+    //       label: "Property insights",
+    //       href: "/articles",
+    //       description: "Explore real estate perspectives.",
+    //       image: image("property-insights"),
+    //     },
+    //     {
+    //       id: "lifestyle",
+    //       label: "Lifestyle",
+    //       href: "/articles",
+    //       description: "Ideas for the way you want to live.",
+    //       image: image("lifestyle"),
+    //     },
+    //   ],
+    // },
+  },
+
+  {
+    id: "faqs",
+    label: "FAQs",
+    href: "/faq",
+    // menu: {
+    //   heading: "How can we help?",
+    //   description:
+    //     "Find answers and learn more about the 2morrow experience.",
+    //   defaultImage: image("faq"),
+    //   defaultTitle: "Here to make things clearer",
+    //   defaultDescription: "Find useful answers to your questions.",
+    //   ctaLabel: "Visit FAQs",
+    //   ctaHref: "/faq",
+    //   links: [
+    //     {
+    //       id: "general-faq",
+    //       label: "General questions",
+    //       href: "/faq",
+    //       description: "Learn more about 2morrow.",
+    //       image: image("faq"),
+    //     },
+    //     {
+    //       id: "property-faq",
+    //       label: "Property questions",
+    //       href: "/faq",
+    //       description: "Get answers about properties.",
+    //       image: image("property-faq"),
+    //     },
+    //   ],
+    // },
+  },
+
+  {
+    id: "contact",
+    label: "Contact",
+    href: "/contact",
+  },
+];
