@@ -26,8 +26,6 @@ export interface NavItem {
   menu?: MegaMenuConfig;
 }
 
-const image = (name: string) => `/images/mega-menu/${name}.webp`;
-
 export const navItems: NavItem[] = [
   {
     id: "properties",
@@ -84,7 +82,7 @@ export const navItems: NavItem[] = [
       heading: "Your life project",
       description:
         "Whatever your next chapter looks like, we help you move forward.",
-      defaultImage: image("life-project"),
+      defaultImage: "/images/services/12-abroad-country-relocation-new-life.jpg",
       defaultTitle: "Every move begins with a vision",
       defaultDescription:
         "Discover how we can support your property journey.",
@@ -96,42 +94,42 @@ export const navItems: NavItem[] = [
           label: "Sell",
           href: "/real-estate/sell",
           description: "Make your next move with confidence.",
-          image: image("sell"),
+          image: "/images/services/01-current-country-sell.jpg",
         },
         {
           id: "renting-out",
           label: "Renting Out",
           href: "/real-estate/renting-out",
           description: "Find the right approach to renting your property.",
-          image: image("renting-out"),
+          image: "/images/services/03-current-country-rent.jpg",
         },
         {
           id: "keeping",
           label: "Keeping",
           href: "/real-estate/keep",
           description: "Make the most of the property you already own.",
-          image: image("keeping"),
+          image: "/images/services/02-current-country-keep.jpg",
         },
         {
           id: "renovating",
           label: "Renovating",
           href: "/real-estate/renovate",
           description: "Explore the possibilities for your property.",
-          image: image("renovating"),
+          image: "/images/services/04-current-country-renovate.jpg",
         },
         {
           id: "developing",
           label: "Developing or Densifying",
           href: "/real-estate/develop-densify",
           description: "Unlock the potential of your real estate.",
-          image: image("developing"),
+          image: "/images/services/05-current-country-develop-densify.jpg",
         },
         {
           id: "refinancing",
           label: "Refinancing",
           href: "/real-estate/refinance",
           description: "Explore your financing possibilities.",
-          image: image("refinancing"),
+          image: "/images/services/06-current-country-refinance.jpg",
         },
         {
           id: "start-with-what-you-have",
