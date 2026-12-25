@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ASSET_STRATEGY, FAQ, HERO_STEPS, JOURNEY, SUPPORT } from "../data/content";
-import { DESTINATIONS, LAWS_INDEX_URL, LIFE_PROJECTS, PRIORITY, REGIONS } from "../data/destinations";
+import { DESTINATIONS, LAWS_INDEX_URL, LIFE_PROJECTS, PRIORITY, REGIONS, type RegionId } from "../data/destinations";
 import { destinationsBase, type VariantId } from "../data/variants";
 import { CompareTool } from "./CompareTool";
 import { DestinationCard } from "./DestinationCard";
@@ -13,7 +13,7 @@ export function HubPage({ variant }: { variant: VariantId }) {
   const layout = variant === "a" ? "card" : variant === "b" ? "row" : "overlay";
 
   return (
-    <main>
+    <div className="destination-page">
       {/* ---------- HERO ---------- */}
       <section className="hero hero-hub">
         <div className="hero-media">
@@ -225,6 +225,6 @@ export function HubPage({ variant }: { variant: VariantId }) {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

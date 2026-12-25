@@ -14,7 +14,7 @@ export function CountryPage({ variant, d }: { variant: VariantId; d: Destination
   const layout = variant === "c" ? "overlay" : "card";
 
   return (
-    <main>
+    <div className="destination-page">
       <nav className="container crumbs" aria-label="Fil d'Ariane">
         <Link href={base}>Destinations</Link> <span aria-hidden="true">/</span> <span>{REGIONS[d.region]}</span>{" "}
         <span aria-hidden="true">/</span> <span aria-current="page">{d.name}</span>
@@ -171,6 +171,6 @@ export function CountryPage({ variant, d }: { variant: VariantId; d: Destination
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

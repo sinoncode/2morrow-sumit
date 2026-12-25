@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { SITE } from "@/data/content";
-import { LAWS_INDEX_URL } from "@/data/destinations";
+import { SITE } from "../data/content";
+import { LAWS_INDEX_URL } from "../data/destinations";
 
 const COLS = [
   { title: "Immobilier", links: ["Aperçu", "Acheter", "Vendre", "Propriétés"] },

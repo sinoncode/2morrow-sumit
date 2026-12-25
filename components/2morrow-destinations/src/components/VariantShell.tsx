@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { VARIANTS, VARIANT_IDS, destinationsBase, type VariantId } from "@/data/variants";
+import { VARIANTS, VARIANT_IDS, destinationsBase, type VariantId } from "../data/variants";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 

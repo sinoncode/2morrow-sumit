@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { NAV, SITE } from "@/data/content";
-import { LAWS_INDEX_URL } from "@/data/destinations";
-import { destinationsBase, type VariantId } from "@/data/variants";
+import { NAV, SITE } from "../data/content";
+import { LAWS_INDEX_URL } from "../data/destinations";
+import { destinationsBase, type VariantId } from "../data/variants";
 
 export function Header({ variant }: { variant: VariantId }) {
   const dark = variant === "c";
