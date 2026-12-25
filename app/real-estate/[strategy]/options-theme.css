@@ -1,0 +1,190 @@
+.property-option-theme {
+  --navy: #072453;
+  --blue: #0874d8;
+  --blue-d: #065eb0;
+  --sky: #eaf6ff;
+  --sky-2: #cfe1f5;
+  --mint: #e9f7ef;
+  --green: #2cb67d;
+  --green-d: #197f5a;
+  --ink: #1f3f6d;
+  --muted: #667c9d;
+  --line: #d9e6f2;
+  --cream: #fbfaf7;
+  --white: #fff;
+  --logo-grey: #6f6f6f;
+  --logo-blue: #2780c3;
+  --shadow: 0 14px 40px rgba(15, 51, 91, 0.09);
+  --shadow-lg: 0 24px 60px rgba(15, 51, 91, 0.16);
+  --r: 14px;
+  --r-lg: 22px;
+  --pill: 999px;
+  --container: 1200px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --bg: var(--white);
+  --bg-tint: #f5faff;
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --heading: var(--navy);
+  --accent: #2780c3;
+  --accent-d: #216c9f;
+  --card-bg: var(--white);
+  --card-border: var(--line);
+  --radius: var(--r);
+  --btn-radius: var(--pill);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.property-option-theme *,
+.property-option-theme *::before,
+.property-option-theme *::after {
+  box-sizing: border-box;
+}
+
+.property-option-theme img {
+  display: block;
+  max-width: 100%;
+}
+
+.property-option-theme a {
+  color: inherit;
+}
+
+.property-option-theme h1,
+.property-option-theme h2,
+.property-option-theme h3,
+.property-option-theme h4 {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.property-option-theme p {
+  margin: 0;
+}
+
+.property-option-theme .container {
+  width: min(var(--container), 100% - 40px);
+  margin-inline: auto;
+}
+
+.property-option-theme :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.property-option-theme .eyebrow {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.property-option-theme .lead {
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: 1.075rem;
+}
+
+.property-option-theme h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+}
+
+.property-option-theme h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.property-option-theme h3 {
+  font-size: 1.15rem;
+}
+
+.property-option-theme h1 em,
+.property-option-theme h2 em {
+  color: var(--logo-blue);
+  font-style: normal;
+}
+
+.property-option-theme .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.property-option-theme .btn:hover {
+  transform: translateY(-1px);
+}
+
+.property-option-theme .btn-md {
+  padding: 11px 18px;
+  font-size: 0.9rem;
+}
+
+.property-option-theme .btn-lg {
+  padding: 14px 24px;
+  font-size: 0.95rem;
+}
+
+.property-option-theme .btn-solid {
+  background: var(--accent);
+  color: #fff;
+}
+
+.property-option-theme .btn-solid:hover {
+  background: var(--accent-d);
+}
+
+.property-option-theme .btn-outline {
+  border-color: currentColor;
+  background: transparent;
+  color: var(--accent);
+}
+
+.property-option-theme .btn-outline:hover {
+  background: var(--sky);
+}
+
+.property-option-theme .btn-light {
+  background: #fff;
+  color: var(--navy);
+}
+
+.property-option-theme .section {
+  padding: 88px 0;
+}
+
+.property-option-theme .section-tint {
+  background: var(--bg-tint);
+}
+
+.property-option-theme .section-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.property-option-theme section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 640px) {
+  .property-option-theme .section {
+    padding: 64px 0;
+  }
+}

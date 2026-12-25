@@ -1,0 +1,36 @@
+/* Keep page only (option 02). */
+.keep-way-link {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.keep-way-link:hover {
+  text-decoration: underline;
+}
+.keep-ways {
+  grid-template-columns: repeat(4, 1fr);
+}
+.keep-balance {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+.keep-balance dd.pos {
+  color: #21fa90;
+}
+.keep-balance dd.neg {
+  color: #ffb4a8;
+}
+@media (max-width: 1000px) {
+  .keep-ways {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .keep-ways {
+    grid-template-columns: 1fr;
+  }
+}

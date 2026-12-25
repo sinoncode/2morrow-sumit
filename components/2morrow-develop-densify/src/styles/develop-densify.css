@@ -1,0 +1,34 @@
+/* Develop or densify page only (option 05). */
+.cc-compact fieldset.dd-exits {
+  grid-template-columns: 1fr;
+}
+.dd-paths {
+  grid-template-columns: repeat(4, 1fr);
+}
+.dd-checks {
+  grid-template-columns: repeat(3, 1fr);
+}
+.dd-balance {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+.dd-balance dd.pos {
+  color: #21fa90;
+}
+.dd-balance dd.neg {
+  color: #ffb4a8;
+}
+@media (max-width: 1000px) {
+  .dd-paths,
+  .dd-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .dd-paths,
+  .dd-checks {
+    grid-template-columns: 1fr;
+  }
+}

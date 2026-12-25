@@ -20,7 +20,16 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@destinations/*": ["./components/2morrow-destinations/src/*"]
+      "@destinations/*": ["./components/2morrow-destinations/src/*"],
+      "@/components/options/*": ["./components/2morrow-keeping/src/components/options/*"],
+      "@/data/propertyOptions": ["./components/2morrow-keeping/src/data/propertyOptions.ts"],
+      "@/data/format": ["./components/2morrow-keeping/src/data/format.ts"],
+      "@/data/developDensifyCalc": ["./components/2morrow-develop-densify/src/data/developDensifyCalc.ts"],
+      "@/data/keepCalc": ["./components/2morrow-keeping/src/data/keepCalc.ts"],
+      "@/data/refinanceCalc": ["./components/2morrow-refinance/src/data/refinanceCalc.ts"],
+      "@/data/renovateCalc": ["./components/2morrow-renovate/src/data/renovateCalc.ts"],
+      "@/data/rentingOutCalc": ["./components/2morrow-renting-out/src/data/rentingOutCalc.ts"],
+      "@/data/sellSwissTax": ["./components/2morrow-sell/src/data/sellSwissTax.ts"]
     }
   },
   "include": [
@@ -31,5 +40,14 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "components/2morrow-destinations"]
+  "exclude": [
+    "node_modules",
+    "components/2morrow-destinations",
+    "components/2morrow-develop-densify",
+    "components/2morrow-keeping",
+    "components/2morrow-refinance",
+    "components/2morrow-renovate",
+    "components/2morrow-renting-out",
+    "components/2morrow-sell"
+  ]
 }

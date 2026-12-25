@@ -53,7 +53,8 @@ const footerColumns: FooterColumn[] = [
     links: [
       { label: "Overview", href: "/real-estate" },
       { label: "Buy", href: "/properties" },
-      { label: "Sell", href: "/properties" },
+      { label: "Sell", href: "/real-estate/sell" },
+      { label: "Property strategies", href: "/real-estate" },
       // { label: "Invest", href: "/invest" },
       { label: "Properties", href: "/properties" },
     ],

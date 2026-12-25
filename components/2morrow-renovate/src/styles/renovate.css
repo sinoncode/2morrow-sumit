@@ -1,0 +1,63 @@
+/* Renovate page only (option 04). */
+.cc-compact fieldset.reno-uses {
+  grid-template-columns: 1fr;
+}
+.reno-levels {
+  grid-template-columns: repeat(3, 1fr);
+}
+.reno-level-tag {
+  justify-self: start;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #b5ffe1;
+  color: #040404;
+}
+.reno-level-tag.mid {
+  background: #eaf6ff;
+  color: #2780c3;
+}
+.reno-level-tag.low {
+  background: #f1f1f1;
+  color: #878787;
+}
+.reno-next {
+  grid-template-columns: repeat(4, 1fr);
+}
+.reno-next-link {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.reno-next-link:hover {
+  text-decoration: underline;
+}
+.reno-balance {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+.reno-balance dd.pos {
+  color: #21fa90;
+}
+.reno-balance dd.neg {
+  color: #ffb4a8;
+}
+@media (max-width: 1000px) {
+  .reno-levels,
+  .reno-next {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .reno-levels,
+  .reno-next {
+    grid-template-columns: 1fr;
+  }
+}

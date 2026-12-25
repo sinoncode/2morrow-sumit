@@ -1,0 +1,36 @@
+/* Refinance page only (option 06). */
+.rf-uses {
+  grid-template-columns: repeat(4, 1fr);
+}
+.rf-status {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.95rem;
+}
+.rf-status dd.pos {
+  color: #21fa90;
+}
+.rf-status dd.neg {
+  color: #ffb4a8;
+}
+@media (max-width: 1000px) {
+  .rf-uses {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .rf-uses {
+    grid-template-columns: 1fr;
+  }
+}
+.rf-use-link {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.rf-use-link:hover {
+  text-decoration: underline;
+}

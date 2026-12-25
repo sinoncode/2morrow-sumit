@@ -1,0 +1,23 @@
+{
+  "name": "2morrow-nextjs-renting-out",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pages destinations 2morrow real estate – Next.js + TypeScript, 3 variantes de design",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

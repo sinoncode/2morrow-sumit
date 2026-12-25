@@ -1,0 +1,4 @@
+/* Renting out page only (option 03): rental type selector in the calculator. */
+.cc-compact fieldset.ro-types {
+  grid-template-columns: 1fr;
+}

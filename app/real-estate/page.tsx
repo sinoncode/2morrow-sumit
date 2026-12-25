@@ -14,6 +14,7 @@ import {
 
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
+import Link from "next/link";
 
 import HeroImage from "@/public/images/real-estate/hero.png";
 import VillaImage from "@/public/images/real-estate/Rectangle 3464725(3).png";
@@ -84,7 +85,9 @@ type Option = {
   note: string;
   points: string[];
   primary: string;
+  primaryHref: string;
   secondary?: string;
+  secondaryHref?: string;
   image: StaticImageData;
 };
 
@@ -96,7 +99,9 @@ const options: Option[] = [
     note: "A sale should still be assessed in relation to timing, market conditions, mortgage arrangements and the amount of capital you actually need.",
     points: ["Current market value", "Property positioning and sale strategy", "Mortgage repayment or early-termination conditions", "Indicative sale costs", "Tax and legal questions", "Timing of the sale", "Temporary accommodation requirements", "Coordination with a purchase or rental abroad"],
     primary: "Request a property valuation",
+    primaryHref: "/real-estate/sell#contact",
     secondary: "Sell or rent? Compare my options",
+    secondaryHref: "/real-estate",
     image: IMG.hero,
   },
   {
@@ -106,6 +111,7 @@ const options: Option[] = [
     note: "However, retaining a property also means maintaining the financial, administrative and practical responsibilities attached to it.",
     points: ["Ongoing mortgage affordability", "Maintenance and renovation costs", "Vacancy and security", "Property management", "Tax and residency implications", "Insurance requirements", "Use by family members", "Compatibility with financing abroad"],
     primary: "Assess my keep option",
+    primaryHref: "/real-estate/keep#contact",
     image: IMG. villa,
   },
   {
@@ -115,7 +121,9 @@ const options: Option[] = [
     note: "Depending on the property, regulations and your plans, the review may consider long-term, medium-term or short-term rental where appropriate and legally permitted.",
     points: ["Realistic rental value", "Long, medium or short-term suitability", "Applicable local regulations", "Tenant law and contractual obligations", "Property management responsibilities", "Vacancy assumptions", "Maintenance and tenant costs", "Tax and insurance considerations"],
     primary: "Explore the rental option",
+    primaryHref: "/real-estate/renting-out",
     secondary: "Request a rental assessment",
+    secondaryHref: "/real-estate/renting-out#contact",
     image: IMG.living,
   },
   {
@@ -125,6 +133,7 @@ const options: Option[] = [
     note: "Not every renovation creates equivalent value. The scope, budget and purpose should be clear before work begins.",
     points: ["Technical condition", "Energy performance", "Necessary versus optional work", "Estimated budget", "Planning and authorisation requirements", "Impact on rental potential", "Impact on market positioning", "Expected value in relation to cost"],
     primary: "Review my renovation potential",
+    primaryHref: "/real-estate/renovate",
     image: IMG.villa,
   },
   {
@@ -134,7 +143,9 @@ const options: Option[] = [
     note: "An extension, conversion, additional unit, redevelopment or densification project may create value, but it is not automatically available or appropriate.",
     points: ["Land and zoning rules", "Construction rights", "Extension or conversion potential", "Additional housing units", "Mortgage or environmental restrictions", "Access and infrastructure", "Technical feasibility", "Project cost and financing"],
     primary: "Explore the potential",
+    primaryHref: "/real-estate/develop-densify",
     secondary: "Request a potential review",
+    secondaryHref: "/real-estate/develop-densify#contact",
     image: IMG.plans,
   },
   {
@@ -144,6 +155,7 @@ const options: Option[] = [
     note: "It is not automatically available or appropriate. Affordability, valuation, lender criteria, residency, income and the wider financial structure must be reviewed.",
     points: ["Current mortgage structure", "Renewal and termination dates", "Indicative property value", "Available equity", "Affordability", "Interest rate exposure", "Planned financing for a new stage of life", "Lender requirements"],
     primary: "Explore the refinance option",
+    primaryHref: "/real-estate/refinance",
     image: IMG.mountain,
   },
 ];
@@ -357,21 +369,34 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 function PrimaryButton({
   children,
   tone = "blue",
+  href,
 }: {
   children: ReactNode;
   tone?: "blue" | "green";
+  href?: string;
 }) {
   const color =
     tone === "green"
       ? "bg-emerald-500 shadow-[0_12px_28px_rgba(16,185,129,0.3)] hover:bg-emerald-400"
       : "bg-sky-600 shadow-[0_12px_28px_rgba(2,132,199,0.25)] hover:bg-sky-700";
-  return (
-    <button
-      type="button"
-      className={`group inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${color}`}
-    >
+  const className = `group inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[15.5px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${color}`;
+  const content = (
+    <>
       {children}
       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      className={className}
+    >
+      {content}
     </button>
   );
 }
@@ -379,18 +404,26 @@ function PrimaryButton({
 function GhostButton({
   children,
   light = false,
+  href,
 }: {
   children: ReactNode;
   light?: boolean;
+  href?: string;
 }) {
-  return (
+  const className = `inline-flex h-11 items-center justify-center rounded-lg border px-5 text-[15.5px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+    light
+      ? "border-white/40 text-white hover:bg-white/10"
+      : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:text-sky-700"
+  }`;
+
+  return href ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
     <button
       type="button"
-      className={`inline-flex h-11 items-center justify-center rounded-lg border px-5 text-[15.5px] font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
-        light
-          ? "border-white/40 text-white hover:bg-white/10"
-          : "border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:text-sky-700"
-      }`}
+      className={className}
     >
       {children}
     </button>
@@ -678,8 +711,10 @@ function OptionCard({ option, index }: { option: Option; index: number }) {
           </ul>
 
           <div className="mt-auto flex flex-wrap gap-3 pt-7">
-            <PrimaryButton>{option.primary}</PrimaryButton>
-            {option.secondary ? <GhostButton>{option.secondary}</GhostButton> : null}
+            <PrimaryButton href={option.primaryHref}>{option.primary}</PrimaryButton>
+            {option.secondary ? (
+              <GhostButton href={option.secondaryHref}>{option.secondary}</GhostButton>
+            ) : null}
           </div>
           <p className="mt-3 text-[14px] leading-[1.5] text-slate-400">
             Illustrative review only. Final suitability depends on your property
