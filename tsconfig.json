@@ -22,6 +22,8 @@
       "@/*": ["./*"],
       "@destinations/*": ["./components/2morrow-destinations/src/*"],
       "@/components/options/*": ["./components/2morrow-keeping/src/components/options/*"],
+      "@/data/pillars": ["./components/2morrow-digital/src/data/pillars.ts"],
+      "@/data/digitalOffer": ["./components/2morrow-digital/src/data/digitalOffer.ts"],
       "@/data/propertyOptions": ["./components/2morrow-keeping/src/data/propertyOptions.ts"],
       "@/data/format": ["./components/2morrow-keeping/src/data/format.ts"],
       "@/data/developDensifyCalc": ["./components/2morrow-develop-densify/src/data/developDensifyCalc.ts"],
@@ -48,6 +50,9 @@
     "components/2morrow-refinance",
     "components/2morrow-renovate",
     "components/2morrow-renting-out",
-    "components/2morrow-sell"
+    "components/2morrow-sell",
+    "components/2morrow-digital",
+    "components/2morrow-human-capital",
+    "components/2morrow-angels"
   ]
 }

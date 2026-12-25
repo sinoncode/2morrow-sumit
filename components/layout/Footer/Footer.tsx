@@ -72,8 +72,9 @@ const footerColumns: FooterColumn[] = [
   {
     title: "Your journey",
     links: [
-      { label: "2morrow angels", href: "/angels" },
-      { label: "Become an angel", href: "/angels" },
+      { label: "Our Angel", href: "/angels" },
+      { label: "Become an Angel", href: "/angels#apply" },
+      { label: "Angel Academy", href: "/angels#academy" },
       // { label: "Partners", href: "/partners" },
       { label: "Articles", href: "/articles" },
       // { label: "Featured article", href: "/articles" },
@@ -82,6 +83,8 @@ const footerColumns: FooterColumn[] = [
   {
     title: "2morrow",
     links: [
+      { label: "Digital", href: "/pillars/digital" },
+      { label: "Human Capital", href: "/pillars/human-capital" },
       { label: "About us", href: "/about" },
       { label: "Our vision", href: "/about" },
       // { label: "Swiss dna", href: "/swiss-dna" },

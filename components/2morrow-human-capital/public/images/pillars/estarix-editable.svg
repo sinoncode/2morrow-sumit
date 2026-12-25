@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 608.29 502.71">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #163b75;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-4 {
+        font-family: Arial-BoldMT, Arial;
+        font-size: 140px;
+        font-weight: 700;
+      }
+
+      .cls-2 {
+        stroke: #a1e4ca;
+      }
+
+      .cls-2, .cls-6 {
+        fill: none;
+        opacity: .65;
+        stroke-width: 3px;
+      }
+
+      .cls-8, .cls-4 {
+        letter-spacing: .01em;
+      }
+
+      .cls-9 {
+        fill: #fff;
+      }
+
+      .cls-10 {
+        mask: url(#mask);
+      }
+
+      .cls-11 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-12 {
+        fill: url(#Dégradé_sans_nom_2);
+      }
+
+      .cls-13 {
+        fill: url(#Dégradé_sans_nom);
+      }
+
+      .cls-4 {
+        fill: #50a797;
+      }
+
+      .cls-14 {
+        letter-spacing: -.06em;
+      }
+
+      .cls-15 {
+        fill: url(#Dégradé_sans_nom_3);
+      }
+
+      .cls-5 {
+        fill: #226e79;
+        opacity: .4;
+      }
+
+      .cls-6 {
+        stroke: #65b6df;
+      }
+
+      .cls-7 {
+        fill: #103a79;
+        opacity: .55;
+      }
+    </style>
+    <mask id="mask" x="-74.82" y="-24" width="760" height="540" maskUnits="userSpaceOnUse">
+      <g id="spark">
+        <rect class="cls-9" x="-74.82" y="-24" width="760" height="540"/>
+        <path d="M305.18,88c5,39,17,53,58,58-41,5-53,19-58,58-5-39-17-53-58-58,41-5,53-19,58-58Z"/>
+      </g>
+    </mask>
+    <linearGradient id="Dégradé_sans_nom" data-name="Dégradé sans nom" x1="-114.67" y1="543.17" x2="-113.87" y2="544.17" gradientTransform="translate(34410.1055 158901.4675) scale(300 -292)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10316b"/>
+      <stop offset=".55" stop-color="#205c99"/>
+      <stop offset="1" stop-color="#4295bd"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_2" data-name="Dégradé sans nom 2" x1="-114.57" y1="543.1" x2="-113.77" y2="544.1" gradientTransform="translate(34710.1055 158901.4675) scale(300 -292)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#328c88"/>
+      <stop offset=".55" stop-color="#4daf9b"/>
+      <stop offset="1" stop-color="#8bd9b9"/>
+    </linearGradient>
+    <linearGradient id="Dégradé_sans_nom_3" data-name="Dégradé sans nom 3" x1="-114.74" y1="543.18" x2="-113.74" y2="544.18" gradientTransform="translate(62110.8594 156756.2961) scale(541 -288.0584)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#18477f"/>
+      <stop offset=".5" stop-color="#347f9c"/>
+      <stop offset="1" stop-color="#78cdb0"/>
+    </linearGradient>
+  </defs>
+  <g class="cls-10">
+    <g id="infinity-symbol">
+      <path id="left-ribbon" class="cls-13" d="M305.18,146C243.18,81,211.18,0,130.18,0S5.18,65,5.18,146s56,146,125,146c81,0,123-84,175-146l-37-38c-56,64-89,114-138,114-44,0-75-33-75-76s31-76,75-76c49,0,81,51,138,114l37-38Z"/>
+      <path id="right-ribbon" class="cls-12" d="M305.18,146C367.18,81,399.18,0,480.18,0s125,65,125,146-56,146-125,146c-81,0-123-84-175-146l37-38c56,64,89,114,138,114,44,0,75-33,75-76s-31-76-75-76c-49,0-81,51-138,114l-37-38Z"/>
+      <path id="blue-inner-fold" class="cls-7" d="M5.18,146c0-81,54-121,125-121,65,0,104,55,158,110l-20,22c-57-59-90-87-138-87-44,0-75,33-75,76s31,76,75,76c-57,28-125-17-125-76Z"/>
+      <path id="green-inner-fold" class="cls-5" d="M605.18,146c0-81-54-121-125-121-65,0-104,55-158,110l20,22c57-59,90-87,138-87,44,0,75,33,75,76s-31,76-75,76c57,28,125-17,125-76Z"/>
+      <path id="diagonal-ribbon" class="cls-15" d="M35.18,225c56,60,127,42,194-27L380.18,42c59-59,145-55,196,8-57-42-114-25-169,31l-150,155c-79,77-169,65-222-11Z"/>
+      <path id="blue-highlight" class="cls-6" d="M31.18,206c56,68,125,50,192-19"/>
+      <path id="green-highlight" class="cls-2" d="M387.18,54c64-61,147-44,190,18"/>
+    </g>
+  </g>
+  <g id="wordmark">
+    <g class="cls-3">
+      <text class="cls-1" transform="translate(0 450)"><tspan class="cls-8" x="0" y="0">ES</tspan><tspan class="cls-14" x="190.68" y="0">T</tspan><tspan class="cls-11" x="267.76" y="0">A</tspan></text>
+      <text class="cls-4" transform="translate(370.99 450)"><tspan x="0" y="0">RIX</tspan></text>
+    </g>
+  </g>
+</svg>
