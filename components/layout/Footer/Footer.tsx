@@ -55,6 +55,8 @@ const footerColumns: FooterColumn[] = [
       { label: "Buy", href: "/properties" },
       { label: "Sell", href: "/real-estate/sell" },
       { label: "Property strategies", href: "/real-estate" },
+      { label: "Real Estate pillar", href: "/pillars/real-estate" },
+      { label: "Start with what you have", href: "/real-estate/start-with-what-you-have" },
       // { label: "Invest", href: "/invest" },
       { label: "Properties", href: "/properties" },
     ],
@@ -67,11 +69,13 @@ const footerColumns: FooterColumn[] = [
       // { label: "Asset strategy", href: "/asset-strategy" },
       { label: "Destinations", href: "/destinations" },
       { label: "Your life project", href: "/life-project" },
+      { label: "Pillars", href: "/pillars" },
     ],
   },
   {
     title: "Your journey",
     links: [
+      { label: "Your Journey", href: "/your-journey" },
       { label: "Our Angel", href: "/angels" },
       { label: "Become an Angel", href: "/angels#apply" },
       { label: "Angel Academy", href: "/angels#academy" },
@@ -83,6 +87,8 @@ const footerColumns: FooterColumn[] = [
   {
     title: "2morrow",
     links: [
+      { label: "Pillars", href: "/pillars" },
+      { label: "Real Estate", href: "/pillars/real-estate" },
       { label: "Digital", href: "/pillars/digital" },
       { label: "Human Capital", href: "/pillars/human-capital" },
       { label: "About us", href: "/about" },

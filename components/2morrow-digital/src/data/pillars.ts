@@ -7,12 +7,12 @@
 export type PillarSlug = "real-estate" | "digital" | "human-capital";
 
 export const PILLAR_ROUTES = {
-  hub: "/life-project",
-  realEstate: "/real-estate",
+  hub: "/pillars",
+  realEstate: "/pillars/real-estate",
   digital: "/pillars/digital",
   humanCapital: "/pillars/human-capital",
   angels: "/angels",
-  journey: "/life-project",
+  journey: "/your-journey",
   /** Existing pages already delivered (property owner options, destinations…). */
   propertyOptions: "/real-estate",
   sell: "/real-estate/sell",
@@ -189,10 +189,12 @@ export const JOURNEY_STEPS: JourneyStep[] = [
 
 /** Sub-navigation shared by the pillar pages. */
 export const PILLAR_NAV = [
+  { label: "Pillars", href: PILLAR_ROUTES.hub },
   { label: "Real Estate", href: PILLAR_ROUTES.realEstate },
   { label: "Digital", href: PILLAR_ROUTES.digital },
   { label: "Human Capital", href: PILLAR_ROUTES.humanCapital },
   { label: "Our Angel", href: PILLAR_ROUTES.angels },
+  { label: "Your Journey", href: PILLAR_ROUTES.journey },
 ];
 
 export const VALUES = ["Quality", "Precision", "Confidentiality", "Reliability", "Responsibility", "Trust"];

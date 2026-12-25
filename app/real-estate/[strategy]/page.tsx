@@ -15,6 +15,9 @@ import "@/components/2morrow-keeping/src/styles/keep.css";
 import "@/components/2morrow-refinance/src/styles/refinance.css";
 import "@/components/2morrow-renovate/src/styles/renovate.css";
 import "@/components/2morrow-renting-out/src/styles/renting-out.css";
+import "@/components/2morrow-start-with-what-you-have/src/styles/topic-page.css";
+import "@/components/2morrow-start-with-what-you-have/src/styles/start-with-what-you-have.css";
+import { StartWithWhatYouHavePage } from "@/components/2morrow-start-with-what-you-have/src/components/start-with-what-you-have/StartWithWhatYouHavePage";
 
 const optionSlugs = [
   "sell",
@@ -23,6 +26,7 @@ const optionSlugs = [
   "renovate",
   "develop-densify",
   "refinance",
+  "start-with-what-you-have",
 ] as const;
 
 type OptionSlug = (typeof optionSlugs)[number];
@@ -69,6 +73,12 @@ const optionPages = {
     title: "Refinance your property",
     description:
       "Estimate available equity and explore how refinancing could support your next life project.",
+  },
+  "start-with-what-you-have": {
+    Component: StartWithWhatYouHavePage,
+    title: "Start with what you have",
+    description:
+      "Understand what role your current property can play: capital, income, security, potential or flexibility.",
   },
 } satisfies Record<OptionSlug, OptionPage>;
 

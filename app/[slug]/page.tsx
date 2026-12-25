@@ -1,14 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
+import "../real-estate/[strategy]/options-theme.css";
+import "@/components/2morrow-digital/src/styles/option-page.css";
+import "@/components/2morrow-digital/src/styles/pillars.css";
+import { JourneyPage } from "@/components/2morrow-nextjs-your-journey/src/components/pillars/JourneyPage";
+import { PillarsHubPage } from "@/components/2morrow-pillars/src/components/pillars/PillarsHubPage";
 
 type ModuleRoute = {
   title: string;
   description: string;
   links?: { label: string; href: string }[];
+  Component?: ComponentType;
 };
 
 const moduleRoutes: Record<string, ModuleRoute> = {
+  pillars: {
+    title: "Our Pillars",
+    description:
+      "Discover how 2Morrow Real Estate, Digital and Human Capital work together around your life project.",
+    Component: PillarsHubPage,
+  },
+  "your-journey": {
+    title: "Your Journey",
+    description:
+      "Follow the nine-step 2Morrow journey from your first conversation through finding a property and settling in.",
+    Component: JourneyPage,
+  },
   buy: {
     title: "Find your next home",
     description: "Explore verified properties and find a place that fits the life you want to build.",
@@ -122,6 +141,15 @@ export default async function ModulePage({ params }: RouteProps) {
   const route = moduleRoutes[slug];
 
   if (!route) notFound();
+
+  if (route.Component) {
+    const Page = route.Component;
+    return (
+      <div className="property-option-theme">
+        <Page />
+      </div>
+    );
+  }
 
   return (
     <section className="container-custom py-12 sm:py-16 lg:py-20">

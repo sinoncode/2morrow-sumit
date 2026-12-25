@@ -22,8 +22,10 @@
       "@/*": ["./*"],
       "@destinations/*": ["./components/2morrow-destinations/src/*"],
       "@/components/options/*": ["./components/2morrow-keeping/src/components/options/*"],
+      "@/components/topics/*": ["./components/2morrow-start-with-what-you-have/src/components/topics/*"],
       "@/data/pillars": ["./components/2morrow-digital/src/data/pillars.ts"],
       "@/data/digitalOffer": ["./components/2morrow-digital/src/data/digitalOffer.ts"],
+      "@/data/topics": ["./components/2morrow-start-with-what-you-have/src/data/topics.ts"],
       "@/data/propertyOptions": ["./components/2morrow-keeping/src/data/propertyOptions.ts"],
       "@/data/format": ["./components/2morrow-keeping/src/data/format.ts"],
       "@/data/developDensifyCalc": ["./components/2morrow-develop-densify/src/data/developDensifyCalc.ts"],
@@ -53,6 +55,11 @@
     "components/2morrow-sell",
     "components/2morrow-digital",
     "components/2morrow-human-capital",
-    "components/2morrow-angels"
+    "components/2morrow-angels",
+    "components/2morrow-pillar-real-estate",
+    "components/2morrow-nextjs-your-journey",
+    "components/2morrow-pillars",
+    "components/2morrow-start-with-what-you-have",
+    "components/2morrow-flexibility"
   ]
 }

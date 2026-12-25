@@ -133,6 +133,13 @@ export const navItems: NavItem[] = [
           description: "Explore your financing possibilities.",
           image: image("refinancing"),
         },
+        {
+          id: "start-with-what-you-have",
+          label: "Start with what you have",
+          href: "/real-estate/start-with-what-you-have",
+          description: "Understand what role your current property can play.",
+          image: "/images/services/02-current-country-keep.jpg",
+        },
       ],
     },
   },
@@ -220,7 +227,7 @@ export const navItems: NavItem[] = [
   {
     id: "2morrow",
     label: "2morrow",
-    href: "/angels",
+    href: "/pillars",
     menu: {
       heading: "The 2morrow ecosystem",
       description:
@@ -229,9 +236,23 @@ export const navItems: NavItem[] = [
       defaultTitle: "People, ideas and opportunities",
       defaultDescription:
         "Discover the different parts of the 2morrow network.",
-      ctaLabel: "Explore Digital",
-      ctaHref: "/pillars/digital",
+      ctaLabel: "Explore all pillars",
+      ctaHref: "/pillars",
       links: [
+        {
+          id: "pillars",
+          label: "Pillars",
+          href: "/pillars",
+          description: "Explore the three pillars that support one connected life project.",
+          image: "/images/pillars/three-pillars.webp",
+        },
+        {
+          id: "real-estate",
+          label: "Real Estate",
+          href: "/pillars/real-estate",
+          description: "Real-estate expertise for every property project.",
+          image: "/images/pillars/collaboration-project.webp",
+        },
         {
           id: "digital",
           label: "Digital",
@@ -245,6 +266,13 @@ export const navItems: NavItem[] = [
           href: "/pillars/human-capital",
           description: "People, expertise and meaningful connections.",
           image: "/images/pillars/human-capital.webp",
+        },
+        {
+          id: "your-journey",
+          label: "Your Journey",
+          href: "/your-journey",
+          description: "Follow the nine steps from your first question to your next home.",
+          image: "/images/pillars/swiss-couple.webp",
         },
         {
           id: "our-angels",
